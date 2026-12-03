@@ -52,8 +52,9 @@ analyse or fit. With **one function call** (`reduce(...)`) it:
 
 It can process **many samples in one go** (for example a temperature series).
 
-The library uses the official Mantid "DirectILL" algorithms under the hood. You
-never need to call those algorithms yourself.
+> [!NOTE] 
+> The library uses the official Mantid "DirectILL" algorithms under the hood. You
+> never need to call those algorithms yourself.
 
 ---
 
@@ -312,8 +313,9 @@ incident energy. The container and cadmium then use the sample's values.
 reduce(..., ELPReferenceRun="317000")
 ```
 
-Use an ELP reference when your sample has a weak or unusual elastic peak, so
-that its own peak cannot be located reliably.
+> [!NOTE]
+> Use an ELP reference when your sample has a weak or unusual elastic peak, so
+> that its own peak cannot be located reliably.
 
 ### 7.4 Masking detectors
 
@@ -548,7 +550,7 @@ your settings on one sample first.
 
 > **Why not Mantid's `DirectILLSelfShielding`?** That algorithm forces a
 > spline interpolation from the simulated detectors to all the others. In
-> Mantid 6.13 its cost grows with the square of the number of time channels:
+> Mantid 6.16 its cost grows with the square of the number of time channels:
 > about 5 hours per IN5 sample with 1024 channels. The library runs the same
 > steps itself (`ConvertUnits` → `MonteCarloAbsorption` → `ConvertUnits`, same
 > seed) with linear interpolation. The factor is the same: the difference is
@@ -629,7 +631,7 @@ reduce(
 | `<label>-Cd`, `<label>-EC-Cd` | Sample and container minus cadmium (Paalman-Pings with cadmium). |
 
 > **Note — why the library does not call two Mantid algorithms directly.**
-> In Mantid 6.13, `PaalmanPingsMonteCarloAbsorption` and
+> In Mantid 6.16, `PaalmanPingsMonteCarloAbsorption` and
 > `ApplyPaalmanPingsCorrection` keep memory after every call that can never be
 > recovered, not even by deleting all workspaces: about 13 GB per IN5 sample
 > (the factors are four workspaces the size of the data). After a few samples,
@@ -761,6 +763,11 @@ you always need `sampleRuns` and `OutputLabels`.
 ---
 
 ## 9. Ready-to-use recipes
+
+> [!TIP]
+>
+> See also the full examples in the subdirectory `.../tests/`.
+>
 
 ### Recipe A — Sample without container (no empty-can subtraction)
 
