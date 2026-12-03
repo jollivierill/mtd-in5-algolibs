@@ -1,0 +1,74 @@
+--- a/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/PaalmanPingsMonteCarloAbsorption.py
++++ b/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/PaalmanPingsMonteCarloAbsorption.py
+@@ -53,7 +53,6 @@
+     _sample_thickness = None
+     _sample_unit = None
+     _sample_width = None
+-    _sample_shape = None
+ 
+     # Container variables
+     _container_angle = None
+@@ -66,7 +65,6 @@
+     _container_outer_radius = None
+     _container_thickness = None
+     _container_width = None
+-    _sample_env = None
+ 
+     # Output workspaces
+     _ass_ws = None
+@@ -390,9 +388,6 @@
+         input_wave_ws = self._convert_to_wavelength(self._input_ws)
+         self._set_beam(input_wave_ws)
+ 
+-        self._sample_shape = input_wave_ws.sample().getShape()
+-        if input_wave_ws.sample().hasEnvironment():
+-            self._sample_env = input_wave_ws.sample().getEnvironment()
+         # make sure there is no container defined at this point
+         self._set_sample(input_wave_ws, ["Sample"])
+         monte_carlo_alg = self.createChildAlgorithm("MonteCarloAbsorption", enableLogging=True, startProgress=0, endProgress=progess_steps)
+@@ -456,6 +451,18 @@
+         set_beam_alg.setProperty("Geometry", {"Shape": "Slit", "Width": self._beam_width, "Height": self._beam_height})
+         set_beam_alg.execute()
+ 
++    def _copy_preset(self, ws, shape=False, environment=False):
++        """Copy the preset shape or environment from the input workspace, in C++."""
++        copy_alg = self.createChildAlgorithm("CopySample", enableLogging=False)
++        copy_alg.setProperty("InputWorkspace", self._input_ws)
++        copy_alg.setProperty("OutputWorkspace", ws)
++        copy_alg.setProperty("CopyName", False)
++        copy_alg.setProperty("CopyLattice", False)
++        copy_alg.setProperty("CopyMaterial", shape)
++        copy_alg.setProperty("CopyShape", shape)
++        copy_alg.setProperty("CopyEnvironment", environment)
++        copy_alg.execute()
++
+     def _set_sample(self, ws, components):
+         ws.setSample(Sample())
+ 
+@@ -466,7 +473,7 @@
+ 
+         if "Sample" in components:
+             if self._shape == "Preset":
+-                ws.sample().setShape(self._sample_shape)
++                self._copy_preset(ws, shape=True)
+             else:
+                 sample_geometry["Height"] = self._height
+ 
+@@ -493,7 +500,7 @@
+ 
+         if "Container" in components:
+             if self._shape == "Preset":
+-                ws.sample().setEnvironment(self._sample_env)
++                self._copy_preset(ws, environment=True)
+             else:
+                 container_geometry["Height"] = self._height
+ 
+@@ -911,7 +918,7 @@
+         :return:            A WorkspaceGroup containing the specified workspaces.
+         """
+         group_alg = self.createChildAlgorithm("GroupWorkspaces", enableLogging=False)
+-        group_alg.setProperty("InputWorkspaces", workspaces)
++        group_alg.setProperty("InputWorkspaces", [workspace.name() for workspace in workspaces])
+         group_alg.execute()
+         return group_alg.getProperty("OutputWorkspace").value
+ 
