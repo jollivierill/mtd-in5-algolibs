@@ -7,7 +7,7 @@ Python/Mantid related utility libs for (IN5) ToF data reduction
 **One-call data reduction for the IN5 time-of-flight spectrometer at the ILL, built on Mantid.**
 
 ![Version](https://img.shields.io/badge/version-2026.12.02-blue)
-![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Mantid](https://img.shields.io/badge/Mantid-6.16-1f6feb)
 ![Instrument](https://img.shields.io/badge/instrument-ILL%20IN5-orange)
 
@@ -86,7 +86,7 @@ reloaded for each sample, like the empty container, to match that sample's time 
 
 | Requirement | Notes |
 |---|---|
-| [Mantid](https://www.mantidproject.org/) | Tested with 6.13 (Python 3.11). Workbench or a conda environment both work. |
+| [Mantid](https://www.mantidproject.org/) | Tested with 6.16 (Python 3.12). Workbench or a `conda` environment both work. |
 | `numpy`, `scipy` | Shipped with Mantid. |
 | `helpfuncs.py` | Only needed when `flatBkgScaling` is used. |
 
@@ -95,7 +95,7 @@ example to read its documentation) outside a Mantid session.
 
 ## Installation
 
-There is nothing to build or copy. Point Python to the directory where
+Insidew the ILL or through `visa.ill.fr` there is nothing to build or copy. Point Python to the directory where
 `reductionlib.py` sits, here `/home/ollivier/tmp/sandbox/algolibs/`, and you always
 use its current version.
 
@@ -103,17 +103,17 @@ Either add the directory at the top of your reduction script:
 
 ```python
 import sys
-sys.path.append("/home/ollivier/tmp/sandbox/algolibs/")
+sys.path.append("/nethome/tofhr/ollivier/Gits/mantid-scripts/IN5/algorithms/")
 from reductionlib import reduce
 ```
 
 or set it once in your shell (for example in `~/.bashrc`):
 
 ```bash
-export PYTHONPATH="/home/ollivier/tmp/sandbox/algolibs/:$PYTHONPATH"
+export PYTHONPATH="/nethome/tofhr/ollivier/Gits/mantid-scripts/IN5/algorithms/:$PYTHONPATH"
 ```
 
-From command line with `conda` environment, run your scripts from the `Mantid` environment after activating when necessary:
+From *command line* with `conda` environment, run your scripts from the `Mantid` environment after activating when necessary:
 
 ```bash
 conda activate mantid_env
@@ -151,12 +151,13 @@ the file `IN5-317129-317136-sqw.nxs` in the save directory.
 
 ## Examples
 
+(see also the full examples at the subdirectory `.../tests/`)
+
 <details>
 <summary><b>Temperature series in the same container</b></summary>
 
 ```python
 temperatures = [10, 100, 200, 300]
-
 reduce(
     sampleRuns=["317129-317136", "317137-317144", "317145-317152", "317153-317160"],
     OutputLabels=[f"LiPS_5A_{t}K" for t in temperatures],
