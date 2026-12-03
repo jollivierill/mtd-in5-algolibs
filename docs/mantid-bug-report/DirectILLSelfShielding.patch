@@ -1,0 +1,20 @@
+--- a/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/DirectILLSelfShielding.py
++++ b/Framework/PythonInterface/plugins/algorithms/WorkflowAlgorithms/DirectILLSelfShielding.py
+@@ -185,7 +185,7 @@
+                 InputWorkspace=wavelengthWS,
+                 OutputWorkspace=correctionWSName,
+                 SparseInstrument=False,
+-                Interpolation="CSpline",
++                Interpolation="Linear",
+                 EnableLogging=self._subalgLogging,
+                 EventsPerPoint=eventsPerPoint,
+                 SeedValue=common.SIMULATION_SEED,
+@@ -199,7 +199,7 @@
+                 SparseInstrument=True,
+                 NumberOfDetectorRows=rows,
+                 NumberOfDetectorColumns=columns,
+-                Interpolation="CSpline",
++                Interpolation="Linear",
+                 EnableLogging=self._subalgLogging,
+                 EventsPerPoint=eventsPerPoint,
+                 SeedValue=common.SIMULATION_SEED,
