@@ -286,3 +286,6 @@ htmlcov/
 
 # Logs
 *.log
+
+# HTML rendering of the README (generated locally)
+/README.html
