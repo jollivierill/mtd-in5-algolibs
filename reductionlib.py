@@ -1,5 +1,7 @@
 """Reduction workflow for IN5 direct-geometry spectrometer data.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 The :func:`reduce` function preserves the historical entry point used by
 existing reduction scripts.  The implementation lives in :class:`IN5Reducer`,
 which separates run configuration, sample processing, and output handling.
@@ -133,7 +135,10 @@ PAALMAN_PINGS_SYMBOLS = {"ass": "A_s,s", "assc": "A_s,sc", "acsc": "A_c,sc", "ac
 
 
 class IN5Reducer:
-    """Run an IN5 reduction using Mantid's DirectILL workflow algorithms."""
+    """Run an IN5 reduction using Mantid's DirectILL workflow algorithms.
+
+    Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+    """
 
     VANADIUM_WORKSPACE = "Vanadium"
     VANADIUM_INTEGRAL_WORKSPACE = "Vanadium-integral"
@@ -1262,6 +1267,8 @@ def reduce(
     NumberOfWavelengthPoints=None,
 ):
     """Reduce IN5 runs while preserving the original script-level API.
+
+    Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
 
     ``sampleRuns`` and ``OutputLabels`` may be scalar values or flat iterables;
     each sample run is reduced separately using its matching output label.
