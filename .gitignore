@@ -289,3 +289,6 @@ htmlcov/
 
 # HTML rendering of the README (generated locally)
 /README.html
+
+# Prompts written for AI assistants: never committed
+prompt*.md
