@@ -249,7 +249,6 @@ reductionlibSX/
 ├── reductionlibSX.py          # the library
 ├── reductionlibSX_v_2026_10_16.py  # previous version, for reference
 ├── README.md
-├── dev/                       # development version (automatic reduction), see dev/README.md
 └── tests/
     ├── test_reductionlibSX.py # unit tests (fake Mantid)
     └── example_reduction.py   # example script on real data
