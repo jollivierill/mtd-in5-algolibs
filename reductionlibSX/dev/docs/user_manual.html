@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang xml:lang>
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>reductionlibSX — User Manual</title>
+  <style>
+
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">body { max-width: 860px; margin: 2em auto; padding: 0 1.5em; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.55; color: #333; }
+h1 { border-bottom: 2px solid #ddd; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #eee; padding-bottom: .2em; margin-top: 2em; }
+code { font-family: Consolas, "Lucida Console", monospace; background: #f3f4f6; padding: .1em .3em; border-radius: 3px; font-size: .92em; }
+pre { background: #f6f8fa; padding: .8em 1em; border-radius: 6px; overflow-x: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 1em 0; font-size: .95em; }
+th, td { border: 1px solid #ddd; padding: .35em .7em; vertical-align: top; }
+th { background: #f6f8fa; }
+blockquote { border-left: 4px solid #e0a800; background: #fff8e1; margin: 1em 0; padding: .3em 1em; }
+a { color: #0b62c4; text-decoration: none; }
+hr { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
+</style>
+</head>
+<body>
+<h1 id="reductionlibsx--user-manual"><code>reductionlibSX</code> — User
+Manual</h1>
+<p><em>Single-crystal data reduction for the IN5 time-of-flight
+spectrometer (ILL), running inside Mantid.</em> <em>Development version
+2026.12.08-dev.</em></p>
+<hr />
+<h2 id="contents">Contents</h2>
+<ol type="1">
+<li><a href="#1-what-does-reductionlibsx-do">What does
+<code>reductionlibSX</code> do?</a></li>
+<li><a href="#2-before-you-start">Before you start</a></li>
+<li><a href="#3-quick-start-your-first-rotation-scan">Quick start: your
+first rotation scan</a></li>
+<li><a href="#4-key-ideas-in-plain-words">Key ideas in plain
+words</a></li>
+<li><a href="#5-what-happens-to-your-data-step-by-step">What happens to
+your data, step by step</a></li>
+<li><a href="#6-telling-the-library-which-runs-to-use">Telling the
+library which runs to use</a></li>
+<li><a href="#7-feature-guide">Feature guide</a>
+<ul>
+<li>7.1 <a href="#71-the-rotation-angle-psi-and-the-offset">The rotation
+angle Psi and the offset</a></li>
+<li>7.2 <a href="#72-vanadium-and-elastic-peak-reference">Vanadium and
+elastic-peak reference</a></li>
+<li>7.3 <a href="#73-removing-the-empty-container">Removing the empty
+container</a></li>
+<li>7.4 <a href="#74-masking-detectors">Masking detectors</a></li>
+<li>7.5 <a href="#75-choosing-the-energy-grid">Choosing the energy
+grid</a></li>
+<li>7.6 <a href="#76-grouping-pixels">Grouping pixels</a></li>
+<li>7.7 <a href="#77-saving-the-results">Saving the results</a></li>
+<li>7.8 <a href="#78-memory-and-messages">Memory and messages</a></li>
+</ul></li>
+<li><a href="#8-automatic-reduction-during-the-measurement">Automatic
+reduction during the measurement</a>
+<ul>
+<li>8.1 <a href="#81-turning-it-on">Turning it on</a></li>
+<li>8.2 <a href="#82-which-runs-are-reduced-and-when">Which runs are
+reduced, and when</a></li>
+<li>8.3 <a href="#83-measurement-conditions-when-it-stops-by-itself">Measurement
+conditions: when it stops by itself</a></li>
+<li>8.4 <a href="#84-following-and-stopping-it">Following and stopping
+it</a></li>
+<li>8.5 <a href="#85-working-in-mantid-while-it-runs">Working in Mantid
+while it runs</a></li>
+<li>8.6 <a href="#86-the-former-watch-mode">The former watch
+mode</a></li>
+</ul></li>
+<li><a href="#9-complete-parameter-reference">Complete parameter
+reference</a></li>
+<li><a href="#10-ready-to-use-recipes">Ready-to-use recipes</a></li>
+<li><a href="#11-advanced-the-object-oriented-interface">Advanced: the
+object-oriented interface</a></li>
+<li><a href="#12-troubleshooting-and-faq">Troubleshooting and
+FAQ</a></li>
+</ol>
+<hr />
+<h2 id="1-what-does-reductionlibsx-do">1. What does
+<code>reductionlibSX</code> do?</h2>
+<p>In a single-crystal experiment on IN5, the crystal is turned step by
+step around a vertical axis, and one run is measured at each angle: this
+is a <strong>rotation scan</strong>. Each raw file contains <em>neutron
+counts per detector and per time-of-flight channel</em>, at one crystal
+angle.</p>
+<p><code>reductionlibSX</code> turns every run of a rotation scan into
+one normalised file in the <strong>NXSPE</strong> format. The file
+records the crystal angle, so that <strong>Horace</strong> (or MSlice)
+can put all the runs together into a four-dimensional
+S(<strong>Q</strong>, ω) data set.</p>
+<p>With <strong>one function call</strong> (<code>reduceSX(...)</code>)
+it:</p>
+<ul>
+<li>loads each run on a common elastic-peak reference,</li>
+<li>optionally subtracts the empty sample holder,</li>
+<li>masks bad or unwanted detectors,</li>
+<li>normalises by the vanadium,</li>
+<li>converts time of flight to energy transfer, on one energy grid for
+all runs,</li>
+<li>optionally groups neighbouring pixels to make the files
+smaller,</li>
+<li>saves one NXSPE file per run, with the crystal angle
+<code>Psi</code>.</li>
+</ul>
+<p>New in this development version, it can also <strong>follow the
+experiment</strong>. With <code>automaticReduction=True</code>, it
+reduces each new run as soon as it is complete. It stops by itself when
+the measurement conditions change: wavelength, acquisition mode,
+temperature, magnetic field or pressure.</p>
+<p>The library uses Mantid&#39;s official &quot;DirectILL&quot; algorithms. You never
+need to call those algorithms yourself.</p>
+<hr />
+<h2 id="2-before-you-start">2. Before you start</h2>
+<p>You need:</p>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <strong>Mantid</strong> Python environment (Mantid Workbench, or a
+conda environment with <code>mantid</code>)</td>
+<td>All the computations are done by Mantid.</td>
+</tr>
+<tr>
+<td>The folder containing <code>reductionlibSX.py</code> in Python&#39;s
+path</td>
+<td>So that <code>from reductionlibSX import reduceSX</code> works.</td>
+</tr>
+<tr>
+<td>The raw IN5 data files (<code>.nxs</code>) in a folder Mantid can
+see</td>
+<td>So that Mantid can find runs by their number.</td>
+</tr>
+<tr>
+<td><em>(Automatic reduction only)</em> the <code>h5py</code>
+package</td>
+<td>To read the measurement conditions of the new files. It comes with
+Mantid.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="telling-python-and-mantid-where-things-are">Telling Python and
+Mantid where things are</h3>
+<p>Put these lines at the top of your script (adapt the paths):</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="st">&quot;/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/dev/&quot;</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mantid.simpleapi <span class="im">import</span> config</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> reductionlibSX <span class="im">import</span> reduceSX</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Where the raw data files are (you can add several folders)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>config.appendDataSearchDir(<span class="st">&quot;/path/to/my/experiment/rawdata/&quot;</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># The vanadium is often in another cycle&#39;s folder</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>config.appendDataSearchDir(<span class="st">&quot;/net4/serdon/illdata/262/in5/internalUse/rawdata/&quot;</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Where the result files will be written</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>config[<span class="st">&quot;defaultsave.directory&quot;</span>] <span class="op">=</span> <span class="st">&quot;/path/to/my/experiment/processed/spe/&quot;</span></span></code></pre></div>
+<blockquote>
+<p><strong>Important.</strong> Output files are written to Mantid&#39;s
+<code>defaultsave.directory</code>, <strong>not</strong> necessarily to
+the folder from which you run the script. Never write results into the
+<code>rawdata</code> folder.</p>
+</blockquote>
+<hr />
+<h2 id="3-quick-start-your-first-rotation-scan">3. Quick start: your
+first rotation scan</h2>
+<p>The script below reduces 25 runs of a rotation scan (runs 318612 to
+318636). Each run becomes one NXSPE file.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>sys.path.append(<span class="st">&quot;/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/dev/&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> mantid.simpleapi <span class="im">import</span> config</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> reductionlibSX <span class="im">import</span> reduceSX</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>config.appendDataSearchDir(<span class="st">&quot;/path/to/exp/rawdata/&quot;</span>)</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>config.appendDataSearchDir(<span class="st">&quot;/net4/serdon/illdata/262/in5/internalUse/rawdata/&quot;</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>config[<span class="st">&quot;defaultsave.directory&quot;</span>] <span class="op">=</span> <span class="st">&quot;/path/to/exp/processed/spe/&quot;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> reduceSX(</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,                  <span class="co"># vanadium, for normalisation</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,           <span class="co"># elastic-peak reference (see §7.2)</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="bu">str</span>(run) <span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">318612</span>, <span class="dv">318637</span>)],   <span class="co"># the scan: 25 runs</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,                              <span class="co"># rotation-table offset, in degrees (§7.1)</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],                <span class="co"># energy grid: -1 to 2.46 meV, steps of 0.0125 meV</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>What you get:</p>
+<ul>
+<li>On disk, the files <strong><code>sqw_318612.nxspe</code></strong> to
+<strong><code>sqw_318636.nxspe</code></strong> in the save
+directory.</li>
+<li>In Python, <code>files</code> is the list of their full paths.</li>
+<li>In Mantid, nothing: the intermediate workspaces are deleted as you
+go, to save memory (§7.8).</li>
+</ul>
+<p>Run the script in Mantid Workbench, or with the <code>python</code>
+of your Mantid environment. Messages tell you what is happening, run
+after run:</p>
+<pre class="text"><code>IN5 single-crystal reduction version 2026.12.08-dev
+---------------------------------------------
+Energy binning: range [-1, 2.46] meV by steps of 0.0125 meV.
+Load the vanadium run(s) 307530-307532 ...
+Load the run(s) 318435-318437 as elastic-peak (ELP) reference ...
+
+Load the sample run(s) 318612 ...
+Processing 318612 at Psi = -61.70 deg (SRot = 250.00 deg) ...
+Save in /path/to/exp/processed/spe/sqw_318612.nxspe
+...</code></pre>
+<hr />
+<h2 id="4-key-ideas-in-plain-words">4. Key ideas in plain words</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Run</strong></td>
+<td>One measurement file, identified by a 6-digit number (e.g.
+<code>318612</code>).</td>
+</tr>
+<tr>
+<td><strong>Rotation scan</strong></td>
+<td>A series of runs of the same crystal, each at a different rotation
+angle.</td>
+</tr>
+<tr>
+<td><strong>SRot</strong></td>
+<td>The motor that turns the sample table. Its angle is recorded in each
+run.</td>
+</tr>
+<tr>
+<td><strong>Psi</strong></td>
+<td>The crystal angle written into each NXSPE file, used by Horace. It
+is computed from <code>SRot</code> and your <code>Offset</code>
+(§7.1).</td>
+</tr>
+<tr>
+<td><strong>Offset</strong></td>
+<td>A constant angle, in degrees, that relates the <code>SRot</code>
+reading to the orientation of your crystal in Horace.</td>
+</tr>
+<tr>
+<td><strong>Vanadium</strong></td>
+<td>A reference sample that scatters neutrons equally in all directions.
+It corrects for the different efficiency of each detector.</td>
+</tr>
+<tr>
+<td><strong>Elastic peak (ELP)</strong></td>
+<td>The strong peak of neutrons that did not change energy. Its position
+in time defines &quot;zero energy transfer&quot;.</td>
+</tr>
+<tr>
+<td><strong>ELP reference</strong></td>
+<td>A run whose elastic peak is fitted once and then used for all the
+runs of the scan. Then all the runs share exactly the same energy
+scale.</td>
+</tr>
+<tr>
+<td><strong>Empty container (EC)</strong></td>
+<td>A measurement of the empty sample holder, whose signal can be
+subtracted.</td>
+</tr>
+<tr>
+<td><strong>Transmission (T)</strong></td>
+<td>The fraction of neutrons that cross the sample without being stopped
+(0 to 1).</td>
+</tr>
+<tr>
+<td><strong>Energy transfer (E or ω)</strong></td>
+<td>The energy (in meV) the neutron gave to or received from the
+sample.</td>
+</tr>
+<tr>
+<td><strong>2θ</strong></td>
+<td>The scattering angle: the angle between the incoming beam and the
+detector.</td>
+</tr>
+<tr>
+<td><strong>Tube, pixel</strong></td>
+<td>The IN5 detector has 384 vertical tubes of 256 pixels each: 98 304
+pixels.</td>
+</tr>
+<tr>
+<td><strong>NXSPE</strong></td>
+<td>The file format of the results: intensity per pixel and per energy,
+plus the angle <code>Psi</code>. Read by Horace and MSlice.</td>
+</tr>
+<tr>
+<td><strong>Workspace</strong></td>
+<td>Mantid&#39;s name for a data set held in memory. You can see them in the
+<em>Workspaces</em> panel of Mantid Workbench.</td>
+</tr>
+<tr>
+<td><strong>Measurement conditions</strong></td>
+<td>Here: the wavelength, the acquisition mode, and the temperature,
+magnetic-field and pressure setpoints of a run.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="5-what-happens-to-your-data-step-by-step">5. What happens to
+your data, step by step</h2>
+<h3 id="prepared-once-for-all-the-runs">Prepared once, for all the
+runs</h3>
+<pre class="text"><code> vanadium ─────────► load, find bad detectors, integrate the elastic peak
+ ELP reference ────► load, fit the elastic peak of every detector
+ masks ────────────► combine every mask requested into one (§7.4)
+ energy grid ──────► fixed once (§7.5)</code></pre>
+<h3 id="for-each-run-of-the-scan">For each run of the scan</h3>
+<pre class="text"><code> sample run ──► load on the elastic peak of the ELP reference,
+                normalise to the monitor, subtract the flat background
+                     │
+ empty container ────┤  S = M − T × EC                    (only with emptyRuns)
+                     ▼
+               mask detectors
+                     ▼
+               divide by the vanadium integral
+                     ▼
+               time of flight → energy transfer, on the common energy grid
+                     ▼
+               group pixels N × N                         (only with GroupBy)
+                     ▼
+               save &lt;OutputPrefix&gt;&lt;run&gt;.nxspe, with Psi = (Offset − 180) − SRot</code></pre>
+<p>A few details, for the record:</p>
+<ul>
+<li>The sample runs are loaded with the flat (time-independent)
+background subtracted. The vanadium and the empty container are loaded
+without it.</li>
+<li>No <code>CorrectKiKf</code> and no detector-efficiency correction
+versus energy are applied.</li>
+<li>Each different empty container is loaded <strong>once</strong>,
+however many runs use it.</li>
+</ul>
+<h3 id="everything-is-checked-first">Everything is checked first</h3>
+<p>Before the first (slow) file is loaded, every parameter is checked:
+run numbers, energy grid, masks, transmission, grouping. A mistake stops
+the reduction <strong>at once</strong> with a <code>ValueError</code>
+that explains what is wrong. You never wait minutes for a typing
+error.</p>
+<hr />
+<h2 id="6-telling-the-library-which-runs-to-use">6. Telling the library
+which runs to use</h2>
+<h3 id="run-number-syntax">Run-number syntax</h3>
+<p>Run numbers follow Mantid&#39;s syntax. Give them as text
+(<code>&quot;318612&quot;</code>) or as plain numbers (<code>318612</code>):</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;318612&quot;</code> or <code>318612</code></td>
+<td>One run.</td>
+</tr>
+<tr>
+<td><code>&quot;318435-318437&quot;</code></td>
+<td>Runs 318435 to 318437 <strong>added together</strong> into one
+measurement.</td>
+</tr>
+<tr>
+<td><code>&quot;318612+318613&quot;</code></td>
+<td>Runs 318612 and 318613 added together.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-scan-sampleruns">The scan: <code>sampleRuns</code></h3>
+<p><code>sampleRuns</code> is a <strong>list</strong>. Each entry is
+reduced to <strong>its own file</strong>, named after the entry:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sampleRuns<span class="op">=</span>[<span class="st">&quot;318612&quot;</span>, <span class="st">&quot;318613&quot;</span>, <span class="st">&quot;318614&quot;</span>]              <span class="co"># 3 files</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>sampleRuns<span class="op">=</span>[<span class="bu">str</span>(run) <span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">318612</span>, <span class="dv">318650</span>)]  <span class="co"># 38 files</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>sampleRuns<span class="op">=</span>[<span class="st">&quot;318612+318613&quot;</span>]                            <span class="co"># 1 file, sqw_318612+318613.nxspe</span></span></code></pre></div>
+<p>A single run can be given without a list:
+<code>sampleRuns=&quot;318612&quot;</code>.</p>
+<p>With the automatic reduction (§8), <code>sampleRuns</code> is
+optional.</p>
+<h3 id="rules-for-the-other-runs">Rules for the other runs</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>How many?</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vanadium</code></td>
+<td><strong>one</strong></td>
+<td>Use <code>&quot;a-b&quot;</code> to add runs. If you give a list, only its
+first item is used (with a warning).</td>
+</tr>
+<tr>
+<td><code>ELPReferenceRun</code></td>
+<td><strong>one</strong></td>
+<td>Same rule.</td>
+</tr>
+<tr>
+<td><code>emptyRuns</code></td>
+<td><strong>one for all, or one per sample</strong></td>
+<td>Entries may be <code>None</code>: no subtraction for that
+sample.</td>
+</tr>
+<tr>
+<td><code>sampleTransmission</code></td>
+<td><strong>one for all, or one per sample</strong></td>
+<td>Required with <code>emptyRuns</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>The lists you give are never modified by the library.</p>
+<hr />
+<h2 id="7-feature-guide">7. Feature guide</h2>
+<h3 id="71-the-rotation-angle-psi-and-the-offset">7.1 The rotation angle
+Psi and the offset</h3>
+<p>Each NXSPE file stores the crystal angle <strong>Psi</strong>,
+computed as:</p>
+<blockquote>
+<p><strong>Psi = (Offset − 180) − SRot</strong></p>
+</blockquote>
+<p><code>SRot</code> is the sample-table angle recorded in the run, and
+<code>Offset</code> is the value you give, in degrees. The −180° and the
+minus sign before <code>SRot</code> convert the IN5 rotation into the
+Horace convention.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Offset</code></td>
+<td>none</td>
+<td>Rotation-table offset, in degrees. Without it, 0 is used, with a
+warning.</td>
+</tr>
+</tbody>
+</table>
+<p>Example: with <code>Offset=368.3</code>, a run at
+<code>SRot = 250°</code> gets
+<code>Psi = (368.3 − 180) − 250 = −61.7°</code>.</p>
+<blockquote>
+<p>⚠️ Keep the <strong>same <code>Offset</code></strong> for all the
+runs you put into one Horace file. Leaving it out is the same as
+<code>Offset=0</code>.</p>
+</blockquote>
+<p>How to find the offset: it is the angle that brings your crystal axes
+to the orientation you use in Horace. It is usually determined once, at
+the start of the experiment, from a Bragg peak of known indices.</p>
+<h3 id="72-vanadium-and-elastic-peak-reference">7.2 Vanadium and
+elastic-peak reference</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vanadium</code></td>
+<td><em>required</em></td>
+<td>Vanadium run(s). Every run is divided by the integrated vanadium
+elastic peak of each detector, which corrects the detector
+efficiencies.</td>
+</tr>
+<tr>
+<td><code>ELPReferenceRun</code></td>
+<td><em>required</em></td>
+<td>Run(s) whose elastic peak is fitted once and used for
+<strong>all</strong> the runs (and the empty container).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why an ELP reference?</strong> If each run found its own
+elastic peak, the energy scale would change slightly from one run to the
+next, and Horace would mix slightly different energies. With one
+reference, all the files share the same time-to-energy conversion. A
+good reference is a run, or a sum of runs, with a strong elastic signal,
+measured at the <strong>same wavelength</strong> as the scan.</p>
+<h3 id="73-removing-the-empty-container">7.3 Removing the empty
+container</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>emptyRuns</code></td>
+<td>none</td>
+<td>Empty-container run(s): one for all samples, or one per sample.
+Turns on the subtraction.</td>
+</tr>
+<tr>
+<td><code>sampleTransmission</code></td>
+<td>none (<strong>required</strong> with <code>emptyRuns</code>)</td>
+<td>Transmission T (0 to 1), one value for all or one per sample.</td>
+</tr>
+</tbody>
+</table>
+<p>The subtraction is <strong>S = M − T × EC</strong>: M is the measured
+run and EC the empty container, which is loaded on the same elastic
+reference as the sample.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    ...,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    emptyRuns<span class="op">=</span><span class="st">&quot;399990-399995&quot;</span>,     <span class="co"># one container for all runs (loaded once)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    sampleTransmission<span class="op">=</span><span class="fl">0.9</span>,        <span class="co"># S = M - 0.9 * EC</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Different containers, or none for some runs:</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>    ...,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="st">&quot;400001&quot;</span>, <span class="st">&quot;400002&quot;</span>, <span class="st">&quot;400003&quot;</span>],</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    emptyRuns<span class="op">=</span>[<span class="st">&quot;399990&quot;</span>, <span class="st">&quot;399990&quot;</span>, <span class="va">None</span>],      <span class="co"># no subtraction for 400003</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    sampleTransmission<span class="op">=</span>[<span class="fl">0.9</span>, <span class="fl">0.9</span>, <span class="fl">0.9</span>],</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<blockquote>
+<p>⚠️ <strong><code>sampleTransmission</code> is required when you give
+<code>emptyRuns</code>.</strong> If it is missing, the reduction stops
+at once with an error, before any data is loaded.
+<code>sampleTransmission</code> without <code>emptyRuns</code> is
+ignored, with a warning.</p>
+</blockquote>
+<h3 id="74-masking-detectors">7.4 Masking detectors</h3>
+<p>Masked pixels are left out of the results. <strong>All the masks you
+give are combined</strong>: a pixel is masked if any of them masks
+it.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MaskThreshold</code></td>
+<td>none</td>
+<td>Mask the pixels whose total counts in the ELP reference are
+<strong>below</strong> this number. Useful for pixels hidden by a magnet
+or a pressure cell.</td>
+</tr>
+<tr>
+<td><code>MaskedTubes</code></td>
+<td>none</td>
+<td>Tube number(s) to mask, from 0 to 383.</td>
+</tr>
+<tr>
+<td><code>MaskWithVana</code></td>
+<td>none</td>
+<td><code>True</code>: also mask the pixels that the vanadium
+diagnostics find bad (noisy, dead, or with a strange elastic peak).</td>
+</tr>
+<tr>
+<td><code>MaskFile</code></td>
+<td>none</td>
+<td>A Mantid mask file (XML), for example drawn in Mantid&#39;s
+<em>Instrument View</em>.</td>
+</tr>
+<tr>
+<td><code>min2Theta</code></td>
+<td>none</td>
+<td>Mask all pixels below this scattering angle (degrees), e.g. around
+the direct beam.</td>
+</tr>
+<tr>
+<td><code>max2Theta</code></td>
+<td>none</td>
+<td>Mask all pixels above this scattering angle (degrees).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Numbering of the tubes.</strong> The tubes are numbered
+<strong>0 to 383</strong>, starting from the <strong>large scattering
+angles</strong>. The detector has 12 panels of 32 tubes. Tube 21 of the
+5th panel is therefore <code>4 × 32 + 21 = 149</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    ...,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    MaskThreshold<span class="op">=</span><span class="fl">5.0</span>,      <span class="co"># pixels with fewer than 5 counts in the ELP reference</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    MaskedTubes<span class="op">=</span>[<span class="dv">149</span>],      <span class="co"># a noisy tube</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    MaskWithVana<span class="op">=</span><span class="va">True</span>,      <span class="co"># + the bad pixels found on the vanadium</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    MaskFile<span class="op">=</span><span class="st">&quot;Mask.xml&quot;</span>,    <span class="co"># + a hand-made mask</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    min2Theta<span class="op">=</span><span class="fl">5.0</span>,          <span class="co"># + everything below 5 degrees</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>The number of masked pixels is printed, e.g.
+<code>17324 detectors masked (17.62%).</code></p>
+<blockquote>
+<p><strong>Tip.</strong> To choose <code>MaskThreshold</code>, look at
+the integrated ELP reference in the Instrument View: the shadowed pixels
+stand out with very few counts.</p>
+</blockquote>
+<h3 id="75-choosing-the-energy-grid">7.5 Choosing the energy grid</h3>
+<p>All the files of a scan must have the <strong>same energy
+grid</strong>, because Horace combines them. You choose it with
+<code>eBins</code> (in meV):</p>
+<table>
+<thead>
+<tr>
+<th>You write</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0.05</code></td>
+<td>Steps of 0.05 meV over the whole range of the data.</td>
+</tr>
+<tr>
+<td><code>[-1.0, 0.0125, 2.46]</code></td>
+<td>From −1 to 2.46 meV, in steps of 0.0125 meV.</td>
+</tr>
+<tr>
+<td><code>[-2, 0.05, 0, 0.02, 2]</code></td>
+<td>Steps of 0.05 meV from −2 to 0, then 0.02 meV from 0 to 2 meV.</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td>The <strong>natural</strong> steps of the time-of-flight channels,
+over the whole range.</td>
+</tr>
+<tr>
+<td><code>[-1.0, 0, 2.46]</code></td>
+<td>The natural steps, between −1 and 2.46 meV.</td>
+</tr>
+</tbody>
+</table>
+<p>A text string such as <code>&quot;-1, 0.0125, 2.46&quot;</code> works too.</p>
+<p><strong>Natural steps.</strong> The time-of-flight channels are
+evenly spaced in time, so the energy steps they give get wider at large
+energy transfer. With the natural grid, each energy bin is exactly one
+channel: no channel is split between two bins, and no information is
+lost. The grid is taken from the ELP reference, and its size is
+printed:</p>
+<pre class="text"><code>Natural energy grid: &lt;number&gt; bins from &lt;Emin&gt; to &lt;Emax&gt; meV.</code></pre>
+<blockquote>
+<p><strong>Tip.</strong> A step much smaller than the natural step does
+not add information: it only makes the files bigger.</p>
+</blockquote>
+<h3 id="76-grouping-pixels">7.6 Grouping pixels</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GroupBy</code></td>
+<td>none</td>
+<td>Average the pixels by blocks of N tubes × N pixels. N must be 1, 2,
+4, 8, 16, 32, 64 or 128.</td>
+</tr>
+</tbody>
+</table>
+<p>Grouping makes the files N × N times smaller, and Horace faster, at
+the cost of angular resolution. <code>GroupBy=4</code> turns the 98 304
+pixels into 6 144 groups. <code>GroupBy=1</code> means no grouping. The
+pixels are <strong>averaged</strong>, not summed, so the intensity scale
+does not change.</p>
+<h3 id="77-saving-the-results">7.7 Saving the results</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OutputPrefix</code></td>
+<td><code>&quot;sqw_&quot;</code></td>
+<td>The files are named
+<code>&lt;OutputPrefix&gt;&lt;run&gt;.nxspe</code>.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The files are written to
+<code>config[&quot;defaultsave.directory&quot;]</code>, or to Python&#39;s current
+folder if that setting is empty.</li>
+<li><strong>An existing file with the same name is
+replaced.</strong></li>
+<li><code>reduceSX</code> returns the list of the full paths of the
+files written.</li>
+</ul>
+<p>To keep several versions of the same scan, change the prefix:
+<code>OutputPrefix=&quot;sqw4x4_&quot;</code> for a grouped version, for
+example.</p>
+<h3 id="78-memory-and-messages">7.8 Memory and messages</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FreeMemory</code></td>
+<td><code>True</code></td>
+<td>Delete each intermediate workspace as soon as it has been used, and
+the shared references (vanadium, ELP reference, masks) at the end. The
+memory is also handed back to the system.</td>
+</tr>
+<tr>
+<td><code>LogLevel</code></td>
+<td><code>3</code></td>
+<td>Amount of Mantid&#39;s own messages: 3 = errors only, 4 = also warnings,
+5 = also notices.</td>
+</tr>
+</tbody>
+</table>
+<p>A full IN5 workspace takes roughly 1 GB. With
+<code>FreeMemory=True</code>, at most two are in memory at any time, and
+nothing is left in Mantid at the end.</p>
+<p>Set <code>FreeMemory=False</code> only to inspect the intermediate
+steps of a few runs. Each run then leaves four large workspaces
+(<code>&lt;run&gt;-raw</code>, <code>&lt;run&gt;-vnormed</code>,
+<code>&lt;run&gt;-En</code>, <code>&lt;run&gt;-rebin</code>).</p>
+<blockquote>
+<p>Keep <code>LogLevel</code> at 3 or more. The automatic reduction
+reports its stop messages as Mantid errors (§8.3), and a lower level
+would hide them.</p>
+</blockquote>
+<hr />
+<h2 id="8-automatic-reduction-during-the-measurement">8. Automatic
+reduction during the measurement</h2>
+<p>During an experiment, you usually want to look at the data while the
+scan is still running. The automatic reduction does this for you:
+<strong>once your reduction is set up, it keeps reducing the new runs as
+they are measured</strong>, with no loop in your script.</p>
+<h3 id="81-turning-it-on">8.1 Turning it on</h3>
+<p>Add <code>automaticReduction=True</code> to a reduction that
+works:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>reduction <span class="op">=</span> reduceSX(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="st">&quot;318612&quot;</span>],                  <span class="co"># optional: the runs already measured</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    WatchDirectory<span class="op">=</span><span class="st">&quot;/path/to/exp/rawdata/&quot;</span>, <span class="co"># where the new files appear</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    CheckEvery<span class="op">=</span><span class="dv">30</span>,                          <span class="co"># look for new files every 30 s</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    automaticReduction<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>automaticReduction</code></td>
+<td><code>False</code></td>
+<td><code>True</code>: after the <code>sampleRuns</code>, keep reducing
+the new runs.</td>
+</tr>
+<tr>
+<td><code>WatchDirectory</code></td>
+<td><code>../rawdata/</code></td>
+<td>The raw-data folder where the new files appear.</td>
+</tr>
+<tr>
+<td><code>CheckEvery</code></td>
+<td><code>30</code></td>
+<td>How often (seconds) the folder is checked.</td>
+</tr>
+</tbody>
+</table>
+<p>Then:</p>
+<ol type="1">
+<li>The vanadium, the ELP reference, the masks and the energy grid are
+prepared, exactly as for a normal reduction. The
+<code>sampleRuns</code>, if any, are reduced. Any mistake in the
+parameters stops everything here, with an error.</li>
+<li>The automatic reduction starts: the folder is checked every
+<code>CheckEvery</code> seconds, and each new run is reduced as soon as
+it is complete (§8.2).</li>
+<li>It goes on until you stop it (§8.4), or until a run was measured in
+other conditions (§8.3).</li>
+</ol>
+<blockquote>
+<p><strong>Tip.</strong> In Mantid Workbench, always give
+<code>WatchDirectory</code>. The default <code>../rawdata/</code> is
+taken relative to Python&#39;s current folder, which in Workbench is not
+necessarily the folder of your script.</p>
+</blockquote>
+<h3 id="82-which-runs-are-reduced-and-when">8.2 Which runs are reduced,
+and when</h3>
+<p><strong>A run is reduced when the next one starts.</strong> While a
+run is being measured, its file is still being written, so the newest
+file of the folder is never touched. As soon as a newer file appears,
+the previous run is complete and is reduced.</p>
+<pre class="text"><code> rawdata/  318612  318613  318614  318615
+                                     └─ being measured: waits
+           ────────────────────────
+           complete: reduced in order, each once</code></pre>
+<p><strong>Where does it start?</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>First run reduced automatically</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sampleRuns</code> given, and the last of them is in
+<code>WatchDirectory</code></td>
+<td>The run just after it. The runs measured since the set-up are
+reduced first, so <strong>none is missed</strong>.</td>
+</tr>
+<tr>
+<td>No <code>sampleRuns</code>, or the last one is not in
+<code>WatchDirectory</code></td>
+<td>The run being measured when the automatic reduction starts (once it
+is complete).</td>
+</tr>
+</tbody>
+</table>
+<p>The message at the start says which case applies:</p>
+<pre class="text"><code>Automatic reduction of the new runs of /path/to/exp/rawdata, from the runs after 318612, checked every 30 s.</code></pre>
+<p><strong>Empty container.</strong> The new runs use the empty
+container and the transmission of the <strong>last</strong> sample run.
+Without <code>sampleRuns</code>, give a single <code>emptyRuns</code>
+and a single <code>sampleTransmission</code>.</p>
+<blockquote>
+<p>⚠️ <strong>The last run of a measurement is never reduced
+automatically.</strong> No newer file appears after it, so it never
+looks complete. Reduce it as usual, once it is finished.</p>
+</blockquote>
+<blockquote>
+<p><strong>Catching up can mean many runs.</strong> If the last sample
+run is old, all the runs measured since then (in the same conditions)
+are reduced first. To start from now instead, leave
+<code>sampleRuns</code> out.</p>
+</blockquote>
+<h3 id="83-measurement-conditions-when-it-stops-by-itself">8.3
+Measurement conditions: when it stops by itself</h3>
+<p>A rotation scan only makes sense if all its runs were measured in the
+same conditions. Before reducing a run, the library reads its conditions
+from the raw file. This is fast: the data themselves are not loaded.</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Read from the NeXus file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Incident wavelength</td>
+<td><code>entry0/wavelength</code></td>
+</tr>
+<tr>
+<td>Acquisition mode (0 = elastic, 1 = inelastic / time of flight)</td>
+<td><code>entry0/acquisition_mode</code></td>
+</tr>
+<tr>
+<td>Temperature <strong>setpoint</strong></td>
+<td><code>entry0/sample/setpoint_temperature</code></td>
+</tr>
+<tr>
+<td>Magnetic field <strong>setpoint</strong></td>
+<td><code>entry0/sample/additional_environment/MagneticField/setpoint_field</code></td>
+</tr>
+<tr>
+<td>Pressure <strong>setpoint</strong></td>
+<td><code>entry0/sample/additional_environment/SampleSettings/setpoint_pressure</code></td>
+</tr>
+</tbody>
+</table>
+<p>They are compared with:</p>
+<ul>
+<li><p>the <strong>reference run</strong>: the last sample run if its
+file is in <code>WatchDirectory</code>, otherwise the first run reduced
+automatically. Its conditions are printed when it is chosen:</p>
+<pre class="text"><code>Reference conditions (run 318612): wavelength 4.8 A, acquisition mode 1, temperature setpoint 1.1 K, pressure setpoint 0.</code></pre></li>
+<li><p>the <strong>wavelength of the ELP reference</strong>: the energy
+scale of the reduction is only right at that wavelength.</p></li>
+</ul>
+<p>If anything differs, the run is <strong>not</strong> reduced, and the
+automatic reduction <strong>stops</strong>, with a message that says
+what changed:</p>
+<pre class="text"><code>Automatic reduction stopped: run 318748 was not measured in the conditions of run 318612:
+    wavelength 3.2 A instead of 4.8 A (ELP reference)
+3 run(s) reduced automatically (318613 to 318615). Set up a new reduction for the new conditions.</code></pre>
+<p>Where the message appears:</p>
+<ul>
+<li><strong>In Mantid Workbench</strong>: in the <em>Messages</em>
+window, as an error (in red), whatever script tab is active.</li>
+<li><strong>Outside Workbench</strong>: on the terminal (standard
+error).</li>
+</ul>
+<p>Good to know:</p>
+<ul>
+<li><strong>Setpoints</strong> are compared, not the measured values. A
+temperature that drifts around its setpoint does not stop anything. A
+new setpoint (a temperature step) does.</li>
+<li>Values are compared with the precision they are stored with, so tiny
+rounding differences do not count.</li>
+<li>A condition that is not recorded (no magnet) must stay unrecorded. A
+magnet that appears in the files also stops the reduction.</li>
+<li>After a stop, set up a new reduction for the new conditions (Recipe
+F, §10).</li>
+</ul>
+<h3 id="84-following-and-stopping-it">8.4 Following and stopping it</h3>
+<p><strong>Where does it run?</strong></p>
+<table>
+<thead>
+<tr>
+<th>You run the script…</th>
+<th>Behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In <strong>Mantid Workbench</strong> (or IPython,
+<code>python -i</code>, Jupyter)</td>
+<td>It runs <strong>in the background</strong>. <code>reduceSX</code>
+returns as soon as the set-up is done, and Workbench stays free.</td>
+</tr>
+<tr>
+<td>As a <strong>terminal script</strong>
+(<code>python my_script.py</code>)</td>
+<td><code>reduceSX</code> waits until the automatic reduction ends.
+<strong>Ctrl+C</strong> stops it cleanly.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stopping it</strong> (in the background):</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> reductionlibSX <span class="im">import</span> stopAutomaticReduction</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>stopAutomaticReduction()</span></code></pre></div>
+<ul>
+<li>The run being reduced is finished first, then the reduction stops
+and frees its memory.</li>
+<li>This works even if you did not keep the object returned by
+<code>reduceSX</code>.</li>
+<li>The <em>Abort</em> button of Workbench&#39;s script editor does
+<strong>not</strong> reach the background reduction: use
+<code>stopAutomaticReduction()</code>.</li>
+<li>Closing Mantid Workbench ends it too.</li>
+</ul>
+<p><strong>Following it.</strong> <code>reduceSX</code> returns an
+<code>AutomaticReduction</code> object:</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>reduction                 <span class="co"># &lt;AutomaticReduction of /path/to/exp/rawdata: running, 12 run(s) reduced, last 318624&gt;</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>reduction.running         <span class="co"># True while it runs</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>reduction.status          <span class="co"># see below</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>reduction.reduced_runs    <span class="co"># [318613, 318614, ...]</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>reduction.saved_files     <span class="co"># paths of all the NXSPE files written (sampleRuns included)</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>reduction.error           <span class="co"># the error that stopped it, if any</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>reduction.stop()          <span class="co"># same as stopAutomaticReduction()</span></span></code></pre></div>
+<blockquote>
+<p><strong>In Workbench</strong>, each script tab has its own variables:
+<code>reduction</code> exists only in the tab that ran
+<code>reduceSX</code>. Look at it from <strong>that tab</strong> (run
+the script again with other lines, or select one line and run the
+selection). The Python console and other tabs do not see it, but
+<code>stopAutomaticReduction()</code> works from anywhere once
+imported.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th><code>status</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;running&quot;</code></td>
+<td>Working, or waiting for the next run.</td>
+</tr>
+<tr>
+<td><code>&quot;stopped by the user&quot;</code></td>
+<td><code>stopAutomaticReduction()</code> or
+<code>reduction.stop()</code> was called.</td>
+</tr>
+<tr>
+<td><code>&quot;stopped by the user (Ctrl+C)&quot;</code></td>
+<td>Stopped from the terminal.</td>
+</tr>
+<tr>
+<td><code>&quot;stopped: conditions changed at run N&quot;</code></td>
+<td>Run N was measured in other conditions (§8.3).</td>
+</tr>
+<tr>
+<td><code>&quot;stopped by an error: …&quot;</code></td>
+<td>Something went wrong, e.g. a file could not be read. The message is
+shown in red, like a conditions change.</td>
+</tr>
+</tbody>
+</table>
+<p>While it waits, it says once which run it is waiting for:</p>
+<pre class="text"><code>Waiting for run 318615 to complete (checked every 30 s) ...</code></pre>
+<h3 id="85-working-in-mantid-while-it-runs">8.5 Working in Mantid while
+it runs</h3>
+<ul>
+<li><strong>Only one automatic reduction at a time</strong> in a Mantid
+session. Starting a second one gives the error <em>&quot;An automatic
+reduction is already running …&quot;</em>, before anything is loaded.</li>
+<li>Its workspaces are named <strong><code>auto_…</code></strong>
+(<code>auto_Vanadium</code>, <code>auto_318613-raw</code>, …). A normal
+reduction (for example of another scan, or with another grouping) can
+therefore run <strong>at the same time</strong> without any clash.</li>
+<li><strong>Do not delete the <code>auto_…</code> workspaces</strong>
+(e.g. with <em>Clear all</em> or <code>mtd.clear()</code>). The
+automatic reduction needs them, and would stop with an error.</li>
+<li>Keep <code>FreeMemory=True</code> (the default). With
+<code>FreeMemory=False</code>, every run reduced during the night would
+stay in memory.</li>
+</ul>
+<h3 id="86-the-former-watch-mode">8.6 The former watch mode</h3>
+<p>Scripts of the previous versions used <code>CheckEvery</code>
+<strong>without</strong> <code>automaticReduction</code>, inside a
+<code>while True:</code> loop. This still works unchanged: each call
+waits for <code>len(sampleRuns)</code> new runs (the names in
+<code>sampleRuns</code> are not used), reduces them, and returns. It
+does <strong>not</strong> check the measurement conditions and does not
+catch up.</p>
+<p>Replace it with <code>automaticReduction=True</code>:</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Before                                      # Now</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="va">True</span>:                                   reduceSX(...,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>    reduceSX(...,                                      WatchDirectory<span class="op">=</span>raw,</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>             sampleRuns<span class="op">=</span>[<span class="st">&quot;next&quot;</span>] <span class="op">*</span> <span class="dv">10</span>,                 CheckEvery<span class="op">=</span><span class="dv">41</span>,</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>             CheckEvery<span class="op">=</span><span class="dv">41</span>)                            automaticReduction<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<hr />
+<h2 id="9-complete-parameter-reference">9. Complete parameter
+reference</h2>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th style="text-align: center;">Default</th>
+<th>Meaning</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vanadium</code></td>
+<td>run</td>
+<td style="text-align: center;"><em>required</em></td>
+<td>Vanadium run(s), for the detector normalisation.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><code>ELPReferenceRun</code></td>
+<td>run</td>
+<td style="text-align: center;"><em>required</em></td>
+<td>Run(s) whose elastic peak is used for all runs.</td>
+<td>§7.2</td>
+</tr>
+<tr>
+<td><code>sampleRuns</code></td>
+<td>run or list</td>
+<td style="text-align: center;"><em>required</em>¹</td>
+<td>The runs to reduce, one file per entry.</td>
+<td>§6</td>
+</tr>
+<tr>
+<td><code>OutputPrefix</code></td>
+<td>text</td>
+<td style="text-align: center;"><code>&quot;sqw_&quot;</code></td>
+<td>File names <code>&lt;OutputPrefix&gt;&lt;run&gt;.nxspe</code>.</td>
+<td>§7.7</td>
+</tr>
+<tr>
+<td><code>Offset</code></td>
+<td>number</td>
+<td style="text-align: center;"><code>None</code> (= 0)</td>
+<td>Rotation-table offset (deg):
+<code>Psi = (Offset − 180) − SRot</code>.</td>
+<td>§7.1</td>
+</tr>
+<tr>
+<td><code>eBins</code></td>
+<td>number, list or text</td>
+<td style="text-align: center;"><em>required</em></td>
+<td>Energy grid (meV).</td>
+<td>§7.5</td>
+</tr>
+<tr>
+<td><code>emptyRuns</code></td>
+<td>run or list</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Empty container(s): one for all, or one per sample.</td>
+<td>§7.3</td>
+</tr>
+<tr>
+<td><code>sampleTransmission</code></td>
+<td>number or list</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Transmission T (0 to 1). Required with <code>emptyRuns</code>.</td>
+<td>§7.3</td>
+</tr>
+<tr>
+<td><code>MaskThreshold</code></td>
+<td>number</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Mask pixels with fewer counts in the ELP reference.</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>MaskedTubes</code></td>
+<td>integer or list</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Tubes to mask, 0–383 from the large angles.</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>MaskWithVana</code></td>
+<td><code>True</code>/<code>False</code></td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Mask the pixels rejected by the vanadium diagnostics.</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>MaskFile</code></td>
+<td>file name</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Mantid mask file.</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>min2Theta</code></td>
+<td>number</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Mask below this angle (deg, 0–180).</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>max2Theta</code></td>
+<td>number</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Mask above this angle (deg, 0–180).</td>
+<td>§7.4</td>
+</tr>
+<tr>
+<td><code>GroupBy</code></td>
+<td>integer</td>
+<td style="text-align: center;"><code>None</code></td>
+<td>Average N tubes × N pixels (1, 2, 4, …, 128).</td>
+<td>§7.6</td>
+</tr>
+<tr>
+<td><code>FreeMemory</code></td>
+<td><code>True</code>/<code>False</code></td>
+<td style="text-align: center;"><code>True</code></td>
+<td>Delete workspaces once used.</td>
+<td>§7.8</td>
+</tr>
+<tr>
+<td><code>LogLevel</code></td>
+<td>integer</td>
+<td style="text-align: center;"><code>3</code></td>
+<td>Mantid message level (3 = errors).</td>
+<td>§7.8</td>
+</tr>
+<tr>
+<td><code>automaticReduction</code></td>
+<td><code>True</code>/<code>False</code></td>
+<td style="text-align: center;"><code>False</code></td>
+<td>Keep reducing the new runs.</td>
+<td>§8</td>
+</tr>
+<tr>
+<td><code>WatchDirectory</code></td>
+<td>folder</td>
+<td style="text-align: center;"><code>../rawdata/</code></td>
+<td>Folder of the new raw files.</td>
+<td>§8.1</td>
+</tr>
+<tr>
+<td><code>CheckEvery</code></td>
+<td>seconds</td>
+<td style="text-align: center;"><code>30</code>²</td>
+<td>How often the folder is checked.</td>
+<td>§8.1, §8.6</td>
+</tr>
+</tbody>
+</table>
+<p>¹ Optional with <code>automaticReduction=True</code>. ² Without
+<code>automaticReduction</code>, giving <code>CheckEvery</code> turns on
+the former watch mode (§8.6).</p>
+<p><strong>Returned value:</strong> the list of the NXSPE files written
+or, with <code>automaticReduction=True</code>, the
+<code>AutomaticReduction</code> object (§8.4).</p>
+<hr />
+<h2 id="10-ready-to-use-recipes">10. Ready-to-use recipes</h2>
+<p>All the recipes assume the lines of §2 (paths and
+<code>config</code>) at the top of the script.</p>
+<h3 id="recipe-a--a-rotation-scan-no-container">Recipe A — A rotation
+scan, no container</h3>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="bu">str</span>(run) <span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">318587</span>, <span class="dv">318650</span>)],</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="recipe-b--with-an-empty-container">Recipe B — With an empty
+container</h3>
+<div class="sourceCode" id="cb20"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="bu">str</span>(run) <span class="cf">for</span> run <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">318587</span>, <span class="dv">318650</span>)],</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>    emptyRuns<span class="op">=</span><span class="st">&quot;399990-399995&quot;</span>,</span>
+<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a>    sampleTransmission<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],</span>
+<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="recipe-c--in-a-magnet-mask-the-shadows-and-the-bad-pixels">Recipe C
+— In a magnet: mask the shadows and the bad pixels</h3>
+<div class="sourceCode" id="cb21"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    ...,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    MaskThreshold<span class="op">=</span><span class="fl">5.0</span>,      <span class="co"># pixels shadowed by the magnet legs</span></span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>    MaskWithVana<span class="op">=</span><span class="va">True</span>,      <span class="co"># bad pixels from the vanadium</span></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>    min2Theta<span class="op">=</span><span class="fl">5.0</span>,          <span class="co"># around the direct beam</span></span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>    max2Theta<span class="op">=</span><span class="fl">130.0</span>,</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="recipe-d--small-files-for-horace-natural-steps-and-4--4-groups">Recipe
+D — Small files for Horace: natural steps and 4 × 4 groups</h3>
+<div class="sourceCode" id="cb22"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    ...,</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="dv">0</span>, <span class="fl">2.46</span>],      <span class="co"># natural steps between -1 and 2.46 meV</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>    GroupBy<span class="op">=</span><span class="dv">4</span>,                  <span class="co"># 16 times fewer pixels</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>    OutputPrefix<span class="op">=</span><span class="st">&quot;sqw4x4_&quot;</span>,     <span class="co"># keeps the full-resolution files apart</span></span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<h3 id="recipe-e--automatic-reduction-during-the-experiment-in-workbench">Recipe
+E — Automatic reduction during the experiment, in Workbench</h3>
+<p>Check the reduction on the first runs of the scan, then leave it
+running:</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>reduction <span class="op">=</span> reduceSX(</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="st">&quot;318612&quot;</span>],                      <span class="co"># a run already measured</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>    WatchDirectory<span class="op">=</span><span class="st">&quot;/path/to/exp/rawdata/&quot;</span>,</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    automaticReduction<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>Later, in the <strong>same script tab</strong> (select a line, then
+run the selection):</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>reduction                  <span class="co"># how far it is</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>stopAutomaticReduction()   <span class="co"># stop it</span></span></code></pre></div>
+<p>A ready-made script does all this from one Workbench tab:
+<code>dev/tests/example_workbench_automatic_reduction.py</code>. Open it
+in Workbench, adapt its <em>SET-UP</em> section, then run it with:</p>
+<table>
+<thead>
+<tr>
+<th><code>ACTION</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;check&quot;</code></td>
+<td>Shows the conditions of the ELP reference, of the sample runs and of
+the three newest runs, and whether they differ. Nothing is reduced. Use
+it to choose the set-up.</td>
+</tr>
+<tr>
+<td><code>&quot;start&quot;</code></td>
+<td>Starts the automatic reduction.</td>
+</tr>
+<tr>
+<td><code>&quot;status&quot;</code></td>
+<td>Shows how far it is: status, runs reduced, last files.</td>
+</tr>
+<tr>
+<td><code>&quot;show&quot;</code></td>
+<td>Loads the last file reduced into the workspace
+<code>last_auto_reduced</code>, to look at it (e.g. with the Slice
+Viewer).</td>
+</tr>
+<tr>
+<td><code>&quot;stop&quot;</code></td>
+<td>Stops it.</td>
+</tr>
+</tbody>
+</table>
+<p>Change <code>ACTION</code> and run the script again, always from the
+same tab.</p>
+<blockquote>
+<p><strong>Note.</strong> Workbench does not run the
+<code>if __name__ == &quot;__main__&quot;:</code> block of a script, so terminal
+scripts built that way (like Recipe H&#39;s) do nothing in Workbench.</p>
+</blockquote>
+<h3 id="recipe-f--after-a-stop-set-up-the-next-conditions">Recipe F —
+After a stop: set up the next conditions</h3>
+<p>The automatic reduction stopped at run 318748, measured at 3.2 Å
+instead of 4.8 Å. Set up the reduction for 3.2 Å: a vanadium and an ELP
+reference at 3.2 Å, an energy grid for that wavelength, and run 318748
+as first sample. The automatic reduction then goes on from there:</p>
+<div class="sourceCode" id="cb25"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>reduceSX(</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;&lt;vanadium at 3.2 A&gt;&quot;</span>,</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;&lt;ELP reference at 3.2 A&gt;&quot;</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>[<span class="st">&quot;318748&quot;</span>],          <span class="co"># the first run in the new conditions</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">3.0</span>, <span class="fl">0.05</span>, <span class="fl">7.0</span>],        <span class="co"># an energy grid suited to 3.2 A</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    WatchDirectory<span class="op">=</span><span class="st">&quot;/path/to/exp/rawdata/&quot;</span>,</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    automaticReduction<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div>
+<p>For a temperature step, keep the same references and change only the
+sample run (and perhaps the <code>OutputPrefix</code>, to keep the
+temperatures apart).</p>
+<h3 id="recipe-g--restart-after-a-pause">Recipe G — Restart after a
+pause</h3>
+<p>You stopped the automatic reduction after run 318640, and runs went
+on being measured. Give the last reduced run as sample: it is reduced
+again (its file is replaced), and every run measured since then is
+caught up:</p>
+<div class="sourceCode" id="cb26"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>reduceSX(..., sampleRuns<span class="op">=</span>[<span class="st">&quot;318640&quot;</span>], WatchDirectory<span class="op">=</span>raw, automaticReduction<span class="op">=</span><span class="va">True</span>)</span></code></pre></div>
+<h3 id="recipe-h--automatic-reduction-from-a-terminal">Recipe H —
+Automatic reduction from a terminal</h3>
+<div class="sourceCode" id="cb27"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate mantid_env</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> my_automatic_reduction.py      <span class="co"># runs until Ctrl+C or a change of conditions</span></span></code></pre></div>
+<p>A complete terminal script is in
+<code>dev/tests/example_automatic_reduction.py</code> (for Workbench,
+see Recipe E).</p>
+<hr />
+<h2 id="11-advanced-the-object-oriented-interface">11. Advanced: the
+object-oriented interface</h2>
+<p><code>reduceSX</code> is a thin wrapper around two classes, which are
+useful in larger scripts:</p>
+<div class="sourceCode" id="cb28"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> replace</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> reductionlibSX <span class="im">import</span> SXReductionOptions, IN5SXReducer</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>options <span class="op">=</span> SXReductionOptions(</span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    Vanadium<span class="op">=</span><span class="st">&quot;307530-307532&quot;</span>,</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>    ELPReferenceRun<span class="op">=</span><span class="st">&quot;318435-318437&quot;</span>,</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>    sampleRuns<span class="op">=</span>samples,</span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    Offset<span class="op">=</span><span class="fl">368.3</span>,</span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>    eBins<span class="op">=</span>[<span class="op">-</span><span class="fl">1.0</span>, <span class="fl">0.0125</span>, <span class="fl">2.46</span>],</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>files <span class="op">=</span> IN5SXReducer(options).run()</span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a><span class="co"># The same scan grouped 4 x 4, with another prefix</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>IN5SXReducer(replace(options, GroupBy<span class="op">=</span><span class="dv">4</span>, OutputPrefix<span class="op">=</span><span class="st">&quot;sqw4x4_&quot;</span>)).run()</span></code></pre></div>
+<p><code>SXReductionOptions</code> has one field per
+<code>reduceSX</code> parameter, with the same names and defaults.</p>
+<p><strong>Checking the conditions of a file yourself:</strong></p>
+<div class="sourceCode" id="cb29"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> reductionlibSX <span class="im">import</span> MeasurementConditions</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>before <span class="op">=</span> MeasurementConditions.from_nexus(<span class="st">&quot;/path/to/exp/rawdata/318747.nxs&quot;</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>after <span class="op">=</span> MeasurementConditions.from_nexus(<span class="st">&quot;/path/to/exp/rawdata/318748.nxs&quot;</span>)</span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(before.describe())   <span class="co"># wavelength 4.8 A, acquisition mode 1, temperature setpoint 1.1 K, pressure setpoint 0</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(before.changes(after))   <span class="co"># [&#39;wavelength 3.2 A instead of 4.8 A&#39;]</span></span></code></pre></div>
+<p><strong>Other building blocks</strong>, for special needs:</p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IN5SXReducer.reduce_run(run, source, empty, transmission)</code></td>
+<td>Reduce one run once the references are prepared; returns the file
+path.</td>
+</tr>
+<tr>
+<td><code>IN5SXReducer.finish()</code></td>
+<td>Delete the shared references (with <code>FreeMemory</code>).</td>
+</tr>
+<tr>
+<td><code>AutomaticReduction</code></td>
+<td>The automatic reduction: <code>start()</code> (background),
+<code>run()</code> (blocking), <code>stop()</code>,
+<code>wait()</code>.</td>
+</tr>
+<tr>
+<td><code>RawDataWatcher</code></td>
+<td>Finds the complete runs of a raw-data folder.</td>
+</tr>
+<tr>
+<td><code>EnergyBinning</code></td>
+<td>Checks and describes an <code>eBins</code> value.</td>
+</tr>
+<tr>
+<td><code>pixel_grouping_pattern(N)</code>,
+<code>tube_detector_ids(tubes)</code></td>
+<td>The pixel groups and the detector numbers of tubes.</td>
+</tr>
+<tr>
+<td><code>release_unused_memory()</code></td>
+<td>Hand the memory of deleted workspaces back to the system.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="12-troubleshooting-and-faq">12. Troubleshooting and FAQ</h2>
+<h3 id="error-messages-from-the-library">Error messages from the
+library</h3>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Vanadium must be defined.</code> /
+<code>ELPReferenceRun must be defined.</code></td>
+<td>A required reference is missing.</td>
+<td>Give both.</td>
+</tr>
+<tr>
+<td><code>sampleRuns must give at least one sample run.</code></td>
+<td>No run to reduce.</td>
+<td>Give <code>sampleRuns</code>, or use
+<code>automaticReduction=True</code>.</td>
+</tr>
+<tr>
+<td><code>eBins must be defined …</code> /
+<code>eBins must have 1 or an odd number of values</code></td>
+<td>Wrong energy grid.</td>
+<td>See the forms in §7.5.</td>
+</tr>
+<tr>
+<td><code>A zero eBins step is only allowed for the natural binning</code></td>
+<td>A step of 0 inside a longer list.</td>
+<td>Use <code>0</code> or <code>[Emin, 0, Emax]</code>, or give a
+non-zero step.</td>
+</tr>
+<tr>
+<td><code>eBins boundaries must increase</code></td>
+<td>e.g. <code>[2, 0.1, 1]</code>.</td>
+<td>Write the lower limit first.</td>
+</tr>
+<tr>
+<td><code>emptyRuns requires sampleTransmission …</code></td>
+<td>Container without a transmission.</td>
+<td>Add <code>sampleTransmission=…</code>.</td>
+</tr>
+<tr>
+<td><code>The number of emptyRuns (…) and sample runs (…) does not match</code></td>
+<td>A list of the wrong length (same for
+<code>sampleTransmission</code>).</td>
+<td>One value for all, or one per sample.</td>
+</tr>
+<tr>
+<td><code>sampleTransmission must be between 0 and 1</code></td>
+<td>e.g. a percentage.</td>
+<td>Write <code>0.9</code>, not <code>90</code>.</td>
+</tr>
+<tr>
+<td><code>GroupBy=…: N x N pixel groups need N to divide …</code></td>
+<td>e.g. <code>GroupBy=6</code>.</td>
+<td>Use 1, 2, 4, 8, 16, 32, 64 or 128.</td>
+</tr>
+<tr>
+<td><code>MaskedTubes: tube … is not in 0-383.</code></td>
+<td>Wrong tube number.</td>
+<td>Tubes are numbered 0–383 from the large angles (§7.4).</td>
+</tr>
+<tr>
+<td><code>min2Theta must be smaller than max2Theta.</code></td>
+<td>The two limits are swapped.</td>
+<td>Swap them.</td>
+</tr>
+<tr>
+<td><code>Offset must be a finite number</code></td>
+<td>e.g. <code>Offset=&quot;368.3&quot;</code> (text).</td>
+<td>Write a number: <code>Offset=368.3</code>.</td>
+</tr>
+<tr>
+<td><code>CheckEvery must be a positive time in seconds.</code></td>
+<td><code>0</code> or negative.</td>
+<td>e.g. <code>CheckEvery=30</code>.</td>
+</tr>
+<tr>
+<td><code>Raw data directory to watch not found: …</code></td>
+<td>Wrong or missing <code>WatchDirectory</code>.</td>
+<td>Give the full path of the <code>rawdata</code> folder.</td>
+</tr>
+<tr>
+<td><code>An automatic reduction is already running in this session …</code></td>
+<td>A second automatic reduction.</td>
+<td><code>stopAutomaticReduction()</code> first.</td>
+</tr>
+<tr>
+<td><code>Reading the measurement conditions needs h5py.</code></td>
+<td><code>h5py</code> not installed.</td>
+<td>Install it in the Mantid environment
+(<code>conda install h5py</code>).</td>
+</tr>
+<tr>
+<td><code>WARNING: Offset not defined, 0 used …</code></td>
+<td>No <code>Offset</code>.</td>
+<td>Fine if intended; see §7.1.</td>
+</tr>
+<tr>
+<td><code>WARNING: the last sample run is not in …</code></td>
+<td>The last sample run is not in <code>WatchDirectory</code>.</td>
+<td>The automatic reduction starts from the run being measured
+(§8.2).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="frequently-asked-questions">Frequently asked questions</h3>
+<p><strong>Mantid says it cannot find my run.</strong> The folder of the
+raw data is not in Mantid&#39;s search path. Add
+<code>config.appendDataSearchDir(&quot;/path/to/rawdata/&quot;)</code> before
+<code>reduceSX</code>. Do the same for the vanadium, which is often in
+another folder.</p>
+<p><strong>My files are not where I expected.</strong> They are in
+<code>config[&quot;defaultsave.directory&quot;]</code>. Print it with
+<code>print(config[&quot;defaultsave.directory&quot;])</code>.</p>
+<p><strong>The runs are rotated by 180° in Horace.</strong> Check
+<code>Offset</code>. Without it, 0 is used, and
+<code>Psi = −180 − SRot</code>. Files reduced with and without an offset
+must not be mixed.</p>
+<p><strong>I started the automatic reduction and nothing
+happens.</strong> That is normal at first: the run being measured is
+only reduced once the next one starts. Type <code>reduction</code> to
+see the status. If it stays at 0 runs, check that
+<code>WatchDirectory</code> is the folder where the new files
+appear.</p>
+<p><strong>The automatic reduction stopped by itself.</strong> Read the
+red message in <em>Messages</em> (or on the terminal). Either the
+conditions changed (§8.3): set up a new reduction (Recipe F); or there
+was an error: <code>reduction.error</code> tells which.</p>
+<p><strong>I want each temperature of a temperature scan to be reduced
+automatically.</strong> The automatic reduction stops at each new
+temperature setpoint, on purpose: the runs of another temperature belong
+to another data set. Start it again for the new temperature (Recipe F),
+with another <code>OutputPrefix</code> if you want to keep the
+temperatures apart.</p>
+<p><strong>The last run of the night was not reduced.</strong> It never
+looked complete, because no newer run started (§8.2). Reduce it with a
+normal <code>reduceSX</code> call.</p>
+<p><strong>A file was written again.</strong> Reducing a run again
+replaces its file. Each automatic reduction reduces each run only once.
+After a restart (Recipe G), the run given as sample is reduced
+again.</p>
+<p><strong>Can I reduce something else while the automatic reduction is
+running?</strong> Yes, with a normal <code>reduceSX</code> call: the
+automatic reduction uses its own <code>auto_…</code> workspaces (§8.5).
+Just do not clear all the workspaces.</p>
+<p><strong>Workbench&#39;s <em>Abort</em> button does not stop the automatic
+reduction.</strong> That is expected: it runs on its own. Use
+<code>stopAutomaticReduction()</code>.</p>
+<p><strong>Mantid Workbench uses a lot of memory.</strong> Keep
+<code>FreeMemory=True</code>. After a reduction with
+<code>FreeMemory=False</code>, delete the workspaces, then call
+<code>release_unused_memory()</code> to hand the memory back to the
+system.</p>
+</body>
+</html>
