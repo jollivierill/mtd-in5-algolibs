@@ -1,5 +1,7 @@
 """Example IN5 reduction using the refactored reductionlib interface.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Run this script inside a Mantid Python environment where ``reductionlib`` and
 its ``helpfuncs`` dependency are importable. The sample run range is included
 in the output label, so the saved S(Q, E) file is named

@@ -1,5 +1,7 @@
 """ApplyPaalmanPingsCorrection leaves full-size hidden workspaces in the ADS.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Each call adds a new __python_op_tmpN (the result of `acsc / acc` in
 _three_factor_corrections_approximation) and leaves __quotient behind.
 

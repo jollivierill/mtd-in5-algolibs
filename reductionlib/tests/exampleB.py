@@ -1,6 +1,11 @@
+"""Temperature scan: three samples, one empty container and cadmium for all.
+
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+"""
+import os
 from mantid.simpleapi import config, mtd
 import sys
-sys.path.insert(0,"/home/ollivier/tmp/sandbox/algolibs/")
+sys.path.insert(0,"/path/to/reductionlib/")
 from reductionlib import reduce
 
 mtd.clear()

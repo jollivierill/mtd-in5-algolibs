@@ -1,5 +1,7 @@
 """Reduction workflow for IN5 single-crystal (rotation scan) data.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Each sample run of a rotation scan is reduced on its own and saved as one
 NXSPE file, ready for Horace or MSlice. The sample rotation angle ``Psi`` of
 each file is taken from the ``SRot`` motor log and the user ``Offset``.

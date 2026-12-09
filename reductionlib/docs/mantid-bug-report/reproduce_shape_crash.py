@@ -1,5 +1,7 @@
 """Setting a shape obtained in Python back into a workspace aborts Mantid on deletion.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 This is what PaalmanPingsMonteCarloAbsorption does with Shape="Preset"
 (self._sample_shape / self._sample_env, then setShape / setEnvironment).
 

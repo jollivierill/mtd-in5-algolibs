@@ -1,5 +1,7 @@
 """Minimal pattern: a child GroupWorkspaces fed with workspace objects leaks them.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Inside PyExec of a Python algorithm, a child algorithm makes a workspace, which
 is added to the ADS and grouped with a child GroupWorkspaces. When
 InputWorkspaces is given the workspace *objects* (as

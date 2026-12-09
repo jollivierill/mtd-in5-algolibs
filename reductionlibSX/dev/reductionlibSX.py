@@ -1,5 +1,7 @@
 """Reduction workflow for IN5 single-crystal (rotation scan) data.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Development version: adds the automatic reduction during the measurement
 (``automaticReduction=True``), see :class:`AutomaticReduction`.
 

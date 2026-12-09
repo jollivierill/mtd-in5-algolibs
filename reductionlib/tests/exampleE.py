@@ -1,9 +1,12 @@
-"""  Using an elastic reference and a mask file """
+"""Using an elastic reference and a mask file
+
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+"""
 
 from mantid.simpleapi import config, mtd
 import os
 import sys
-sys.path.insert(0,"/home/ollivier/tmp/sandbox/algolibs/")
+sys.path.insert(0,"/path/to/reductionlib/")
 from reductionlib import reduce, release_unused_memory
 
 mtd.clear()

@@ -93,22 +93,22 @@ example to read its documentation) outside a Mantid session.
 
 ## Installation
 
-Insidew the ILL or through `visa.ill.fr` there is nothing to build or copy. Point Python to the directory where
-`reductionlib.py` sits, here `/home/ollivier/tmp/sandbox/algolibs/`, and you always
+Inside the ILL or through `visa.ill.fr` there is nothing to build or copy. Point Python to the directory where
+`reductionlib.py` sits, written `/path/to/reductionlib/` below, and you always
 use its current version.
 
 Either add the directory at the top of your reduction script:
 
 ```python
 import sys
-sys.path.append("/nethome/tofhr/ollivier/Gits/mantid-scripts/IN5/algorithms/")
+sys.path.append("/path/to/reductionlib/")
 from reductionlib import reduce
 ```
 
 or set it once in your shell (for example in `~/.bashrc`):
 
 ```bash
-export PYTHONPATH="/nethome/tofhr/ollivier/Gits/mantid-scripts/IN5/algorithms/:$PYTHONPATH"
+export PYTHONPATH="/path/to/reductionlib/:$PYTHONPATH"
 ```
 
 From *command line* with `conda` environment, run your scripts from the `Mantid` environment after activating when necessary:

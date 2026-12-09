@@ -1,5 +1,7 @@
 """PaalmanPingsMonteCarloAbsorption leaks its output workspaces.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Runs the algorithm five times on a synthetic IN5 workspace, deleting every
 output after each call, and prints the process memory (RSS). The control,
 MonteCarloAbsorption called directly, stays flat.

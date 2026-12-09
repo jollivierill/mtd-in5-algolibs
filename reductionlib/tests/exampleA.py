@@ -1,6 +1,11 @@
+"""Simplest reduction: one sample normalised to vanadium, no empty container.
+
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+"""
+import os
 from mantid.simpleapi import config
 import sys
-sys.path.insert(0,"/home/ollivier/tmp/sandbox/algolibs/")
+sys.path.insert(0,"/path/to/reductionlib/")
 from reductionlib import reduce
 
 scriptDir = os.path.dirname(os.path.abspath(__file__))

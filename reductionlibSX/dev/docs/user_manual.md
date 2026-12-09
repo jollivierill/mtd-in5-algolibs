@@ -85,7 +85,7 @@ Put these lines at the top of your script (adapt the paths):
 
 ```python
 import sys
-sys.path.append("/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/dev/")
+sys.path.append("/path/to/reductionlibSX/dev/")
 
 from mantid.simpleapi import config
 from reductionlibSX import reduceSX
@@ -112,7 +112,7 @@ file.
 
 ```python
 import sys
-sys.path.append("/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/dev/")
+sys.path.append("/path/to/reductionlibSX/dev/")
 from mantid.simpleapi import config
 from reductionlibSX import reduceSX
 

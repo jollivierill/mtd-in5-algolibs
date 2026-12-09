@@ -1,5 +1,7 @@
 """Example IN5 single-crystal reduction with reductionlibSX.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 LiFeP2O7, (0KL) plane, 4.8 A, 1.5 K (experiment 4-01-1956). Run it in a Mantid
 Python environment; the output directory is created if needed.
 

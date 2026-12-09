@@ -1,6 +1,8 @@
 """MonteCarloAbsorption with a sparse instrument and Interpolation="CSpline"
 takes a time that grows with the square of the number of wavelength bins.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 DirectILLSelfShielding forces Interpolation="CSpline", so it is affected too.
 The script uses a synthetic IN5 workspace (98 304 spectra), so it needs no
 data files. It runs in about 4 minutes.

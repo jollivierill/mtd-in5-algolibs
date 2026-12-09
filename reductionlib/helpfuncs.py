@@ -1,12 +1,10 @@
-"""
+"""Helper functions for `reduce`.
+
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
 
 WARNING: Don't cal it "helperfunctions" since it already exsist in Mtd.
 
 WARNING: Local lib for `reduce` alogorithms only
-
-
-helper functions for `reduce`
-
 """
 from mantid.simpleapi import Integration, SumSpectra
 # from mantid.api import NumericAxis

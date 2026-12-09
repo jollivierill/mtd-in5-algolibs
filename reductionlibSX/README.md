@@ -61,7 +61,7 @@ container is loaded once. All inputs are checked **before** the first file is lo
 
 ```python
 import sys
-sys.path.append("/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/")
+sys.path.append("/path/to/reductionlibSX/")
 from mantid.simpleapi import config
 from reductionlibSX import reduceSX
 

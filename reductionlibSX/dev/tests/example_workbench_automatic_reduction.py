@@ -1,5 +1,7 @@
 """Automatic IN5 single-crystal reduction, driven from Mantid Workbench.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 LiFeP2O7, (0KL) plane, 4.8 A, 1.5 K (experiment 4-01-1956).
 
 How to use it
@@ -72,7 +74,7 @@ CHECK_EVERY = 30                    # look for a new run every 30 s
 LIBRARY_DIRECTORY = (
     os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     if os.path.isfile(globals().get("__file__", ""))
-    else "/home/ollivier/tmp/sandbox/algolibs/reductionlibSX/dev"
+    else "/path/to/reductionlibSX/dev"
 )
 
 

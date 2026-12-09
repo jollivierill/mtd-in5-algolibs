@@ -1,5 +1,7 @@
 """Example: automatic IN5 single-crystal reduction during the measurement.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 LiFeP2O7, (0KL) plane, 4.8 A, 1.5 K (experiment 4-01-1956). Run it from a
 terminal, where it runs until Ctrl+C:
 

@@ -2,6 +2,8 @@
 
 Reduction for IN5 single crystal data.
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Updated version with Empty or equivalent subtraction
 
 """

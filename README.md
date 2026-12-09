@@ -17,8 +17,8 @@ folder to Python's path to use it.
 
 ```python
 import sys
-sys.path.append("/path/to/mtd-in5-algolibs/reductionlib/")     # or .../reductionlibSX/
-from reductionlib import reduce                                  # or: from reductionlibSX import reduceSX
+sys.path.append("/path/to/reductionlib/")     # or "/path/to/reductionlibSX/"
+from reductionlib import reduce               # or: from reductionlibSX import reduceSX
 ```
 
 ## Layout

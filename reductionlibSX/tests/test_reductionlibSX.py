@@ -1,5 +1,7 @@
 """Unit tests of reductionlibSX, with a fake Mantid API (no data needed).
 
+Documentation: https://jollivierill.github.io/ill-in5-libs-docs/
+
 Run with:  python -m pytest tests/
 """
 
