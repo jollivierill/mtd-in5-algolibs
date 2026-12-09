@@ -293,3 +293,7 @@ same repository.
 
 Versions follow the release date (`YYYY.MM.DD`) and are available as
 `reductionlib.__version__`. The version is also printed at the start of every reduction.
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>

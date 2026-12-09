@@ -40,3 +40,7 @@ mtd-in5-algolibs/
         ├── docs/           # user manual
         └── tests/
 ```
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>

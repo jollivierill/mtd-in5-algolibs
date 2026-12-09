@@ -196,3 +196,7 @@ dev/
     ├── example_automatic_reduction.py   # automatic reduction, terminal script
     └── example_workbench_automatic_reduction.py  # the same, driven from Workbench
 ```
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>

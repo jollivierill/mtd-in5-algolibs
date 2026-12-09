@@ -258,4 +258,8 @@ reductionlibSX/
 ## Versioning
 
 Versions follow the release date (`YYYY.MM.DD`) and are available as
-`reductionlibSX.__version__`. The version is printed at the start of every reduction
+`reductionlibSX.__version__`. The version is printed at the start of every reduction.
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>
