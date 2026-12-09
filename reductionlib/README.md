@@ -1,6 +1,4 @@
-# mtd-in5-algolibs
-Python/Mantid related utility libs for (IN5) ToF data reduction
-
+<div align="center">
 
 # reductionlib
 
@@ -265,16 +263,20 @@ help(reductionlib.reduce)
 ## Project layout
 
 ```text
-algolibs/
+reductionlib/                # sub-project of mtd-in5-algolibs
 ├── reductionlib.py          # the library
-├── example_reduction.py     # minimal example script
-├── t1_5A.py                 # real reduction script (LiSiPS, 5 Å, 500 K)
+├── helpfuncs.py             # helper functions
+├── README.md
 ├── docs/
 │   ├── user_manual.md       # user manual
-│   └── user_manual.html     # HTML rendering of the manual
+│   ├── user_manual.html     # HTML rendering of the manual
+│   └── mantid-bug-report/   # Mantid issues found while writing the library
 ├── data/mtd/                # sample output files (.nxs, .nxspe)
-└── tests/
+└── tests/                   # example scripts (exampleA.py … exampleE.py) and their data
 ```
+
+The single-crystal companion, [`reductionlibSX`](../reductionlibSX/README.md), is in the
+same repository.
 
 ## Known limitations
 
