@@ -968,3 +968,7 @@ That is expected: it runs on its own. Use `stopAutomaticReduction()`.
 Keep `FreeMemory=True`. After a reduction with `FreeMemory=False`, delete the
 workspaces, then call `release_unused_memory()` to hand the memory back to
 the system.
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>

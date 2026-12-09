@@ -984,3 +984,7 @@ to keep the results on disk, or turn `FreeMemory` off.
 **Flat-background subtraction fails with `No module named 'helpfuncs'`.**
 `flatBkgScaling` needs the separate `helpfuncs.py` module. Put it next to your
 script, or set `flatBkgScaling=0.0`.
+
+---
+
+<sub>This version was written with the help of Claude Opus 5.5 (Anthropic), an AI assistant.</sub>
