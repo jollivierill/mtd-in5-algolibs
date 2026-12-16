@@ -34,7 +34,7 @@ common = dict(
     SaveNXSpe=True)
     
 # reduce ...    
-# reduce(OutputLabels="LiSiPShybrid_500K_no_SS", **common)
+reduce(OutputLabels="LiSiPShybrid_500K_no_SS", **common)
 
 
 # ---- Add standard Self-Shieding -----------------------------
