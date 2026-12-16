@@ -4,7 +4,7 @@
 
 **One-call reduction of IN5 single-crystal rotation scans to NXSPE files, built on Mantid.**
 
-![Version](https://img.shields.io/badge/version-2026.12.07-blue)
+![Version](https://img.shields.io/badge/version-2026.12.16-blue)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
 ![Mantid](https://img.shields.io/badge/Mantid-6.13-1f6feb)
 ![Instrument](https://img.shields.io/badge/instrument-ILL%20IN5-orange)
@@ -184,7 +184,7 @@ IN5SXReducer(replace(options, GroupBy=4, OutputPrefix="sqw4x4_")).run()
 | `GroupBy` | `None` | Average N tubes × N pixels; N in 2, 4, 8, 16, 32, 64, 128. |
 | `CheckEvery` | `None` | Watch mode: period (s) of the check for new raw files. |
 | `WatchDirectory` | `../rawdata/` | Raw-data directory watched in watch mode. |
-| `FreeMemory` | `True` | Delete each intermediate workspace once used, and the shared references at the end. |
+| `FreeMemory` | `True` | Delete each intermediate workspace once used, and the shared references at the end, then give the memory back to the system. A warning is printed once if the memory is not recovered. |
 | `LogLevel` | `3` | Mantid log level (3: errors only). |
 
 ## Changes from the previous version
@@ -211,6 +211,7 @@ Bugs fixed:
 | Integer run numbers crashed. | Accepted. |
 | Without `Offset`, `Psi = −SRot`, but `Psi = (Offset − 180) − SRot` with it: leaving the offset out was not the same as `Offset=0` (180° apart). | `Psi = (Offset − 180) − SRot` always; a missing offset counts as 0, with a warning. Scripts without `Offset` now get Psi shifted by −180°. |
 | Four full-size workspaces per run were kept until the end of the run. | With `FreeMemory`, at most two at a time; nothing is left in Mantid at the end. |
+| In Workbench, the memory was not recovered although the workspaces were deleted (43 GB left after 4 runs with an empty container, Mantid 6.16). | Less than 1 GB left, whatever the machine and its Mantid settings (2026.12.16). |
 
 Behaviour kept on purpose (unchanged physics):
 

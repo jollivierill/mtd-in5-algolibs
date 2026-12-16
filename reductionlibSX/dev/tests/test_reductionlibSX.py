@@ -59,14 +59,17 @@ class FakeWorkspace:
 
 
 class FakeADS:
-    def __init__(self):
+    def __init__(self, config):
         self.workspaces = {}
+        self.config = config
 
     def doesExist(self, name):
         return name in self.workspaces
 
     def getObjectNames(self):
-        return list(self.workspaces)
+        # As Mantid: hidden workspaces are listed only with this user setting.
+        show_hidden = self.config["MantidOptions.InvisibleWorkspaces"] == "1"
+        return [name for name in self.workspaces if show_hidden or not name.startswith("__")]
 
     def __getitem__(self, name):
         return self.workspaces[name]
@@ -78,7 +81,10 @@ class FakeConfig(dict):
 
 class FakeConfigService:
     def __init__(self, save_directory):
-        self.config = FakeConfig({"defaultsave.directory": save_directory})
+        self.config = FakeConfig({
+            "defaultsave.directory": save_directory,
+            "MantidOptions.InvisibleWorkspaces": "0",  # Mantid's default
+        })
         self.level = None
 
     def setLogLevel(self, level):
@@ -95,8 +101,8 @@ class FakeMantid:
         self.calls = []
         self.wavelength = wavelength
         self.fail_on = fail_on
-        self.mtd = FakeADS()
         self.ConfigService = FakeConfigService(save_directory)
+        self.mtd = FakeADS(self.ConfigService.config)
         self.srot = srot
         self.ei = ei
 
@@ -334,7 +340,8 @@ def test_free_memory_leaves_no_workspace(tmp_path):
     api.mtd.workspaces["__1-raw_rebinned_EC_"] = FakeWorkspace({})
     reduce_with(api, sampleRuns=["1", "2"], emptyRuns="A", sampleTransmission=0.5,
                 MaskThreshold=1.0, FreeMemory=True)
-    assert api.mtd.getObjectNames() == []
+    assert api.mtd.workspaces == {}  # including the hidden ones
+    assert api.ConfigService.config["MantidOptions.InvisibleWorkspaces"] == "0"
 
 
 def test_without_free_memory_intermediates_are_kept(tmp_path):
@@ -646,3 +653,64 @@ def test_background_error_is_reported(tmp_path, monkeypatch, capsys):
     assert reduction.status.startswith("stopped by an error")
     assert isinstance(reduction.error, RuntimeError)
     assert "cannot load" in capsys.readouterr().err
+
+
+# ----------------------------------------------------------------------
+# Memory
+# ----------------------------------------------------------------------
+def set_memory(monkeypatch, *values):
+    """Fake the successive memory measurements (GB), without releasing any."""
+    measurements = iter(values)
+    monkeypatch.setattr(rd, "_process_memory_gb", lambda: next(measurements))
+    monkeypatch.setattr(rd, "release_unused_memory", lambda: True)
+    monkeypatch.setitem(rd._memory_warning, "shown", False)
+
+
+def test_memory_warning_is_shown_once_when_memory_grows(monkeypatch, capsys):
+    # start, first sample (used), then (used, left) for each sample
+    set_memory(monkeypatch, 0.5, 10.0, 16.0, 13.0, 20.0, 17.0)
+    monitor = rd._MemoryMonitor()
+    for _ in range(3):
+        monitor.sample_done()
+    output = capsys.readouterr().out
+    assert output.count("WARNING") == 1
+    assert "3.0 GB more than the first sample used" in output
+
+
+def test_no_memory_warning_when_memory_is_recovered(monkeypatch, capsys):
+    set_memory(monkeypatch, 0.5, 10.0, 10.5, 9.0, 1.0)
+    monitor = rd._MemoryMonitor()
+    monitor.sample_done()
+    monitor.sample_done()
+    monitor.batch_done()
+    assert capsys.readouterr().out == ""
+
+
+def test_no_memory_check_without_measurement(monkeypatch, capsys):
+    set_memory(monkeypatch, *[None] * 6)  # e.g. Windows
+    monitor = rd._MemoryMonitor()
+    monitor.sample_done()
+    monitor.sample_done()
+    monitor.batch_done()
+    assert capsys.readouterr().out == ""
+
+
+def test_release_warns_once_when_the_window_does_not_answer(monkeypatch, capsys):
+    waits = []
+    monkeypatch.setattr(rd, "_wait_for_workbench", lambda timeout: waits.append(timeout))
+    monkeypatch.setattr(rd, "_release_allocator_memory", lambda: True)
+    monkeypatch.setitem(rd._memory_warning, "shown", False)
+    monkeypatch.setitem(rd._workbench_link, "timeout", rd.WORKBENCH_TIMEOUT)
+    assert not rd.release_unused_memory()
+    assert not rd.release_unused_memory()
+    assert capsys.readouterr().out.count("WARNING") == 1
+    assert waits == [rd.WORKBENCH_TIMEOUT, rd.WORKBENCH_STEP_TIMEOUT]
+
+
+def test_workspace_listing_restores_the_user_setting():
+    for choice in ("0", "1"):
+        config = {"MantidOptions.InvisibleWorkspaces": choice}
+        mtd = FakeADS(config)
+        mtd.workspaces = {"a": None, "__hidden": None}
+        assert sorted(rd._all_workspace_names(mtd, config)) == ["__hidden", "a"]
+        assert config["MantidOptions.InvisibleWorkspaces"] == choice

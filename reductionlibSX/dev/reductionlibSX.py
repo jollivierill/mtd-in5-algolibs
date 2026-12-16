@@ -50,7 +50,7 @@ from typing import Any, Callable, ClassVar, Dict, List, Optional, Sequence, Tupl
 import numpy as np
 
 
-__version__ = "2026.12.08-dev"
+__version__ = "2026.12.16-dev"
 
 __all__ = [
     "SXReductionOptions",
@@ -683,6 +683,7 @@ class IN5SXReducer:
         self.watcher: Optional[RawDataWatcher] = None
         self.loaded_empty: Optional[str] = None
         self.saved_files: List[str] = []
+        self.memory = _MemoryMonitor()
 
     # ------------------------------------------------------------------
     # Batch
@@ -720,7 +721,7 @@ class IN5SXReducer:
         for workspace in self.ws.all():
             self._delete(workspace)
         self.loaded_empty = None
-        release_unused_memory()
+        self.memory.batch_done()
 
     def _load_mantid(self) -> None:
         if self.api is not None:
@@ -1093,7 +1094,7 @@ class IN5SXReducer:
         self._drop(rebinned)
         if self.options.FreeMemory:
             self._delete_hidden_leftovers(raw)
-            release_unused_memory()
+            self.memory.sample_done()
         return filename
 
     def _subtract_empty_container(self, raw: str, empty: str, transmission: float) -> None:
@@ -1164,13 +1165,15 @@ class IN5SXReducer:
     def _delete(self, workspace: str) -> None:
         if self.api.mtd.doesExist(workspace):
             self.api.DeleteWorkspace(workspace)
+            # Otherwise its memory may still be in use during the next step.
+            _forget_deleted_workspaces()
 
     def _delete_hidden_leftovers(self, raw: str) -> None:
         """Delete the hidden workspaces some algorithms leave behind.
 
         ``DirectILLApplySelfShielding`` leaves e.g. ``__<run>-raw_rebinned_EC_``.
         """
-        for name in list(self.api.mtd.getObjectNames()):
+        for name in _all_workspace_names(self.api.mtd, self.config_service.Instance()):
             if name.startswith("__") and raw in name:
                 self._delete(name)
 
@@ -1473,20 +1476,159 @@ def _remove_existing_file(filename: str) -> None:
         pass
 
 
-def release_unused_memory() -> bool:
-    """Give the memory freed by deleted workspaces back to the system.
+def _all_workspace_names(mtd: Any, config: Any) -> List[str]:
+    """Names of all the workspaces, including the hidden ones (``__...``).
 
-    Deleting a workspace frees its memory inside the process, but the memory
-    allocator keeps the pages for later use. Mantid Workbench on Linux runs
-    with jemalloc, whose unused pages are purged here; with the standard C
-    library allocator ``malloc_trim`` is called instead.
-
-    Returns ``True`` when an allocator was asked to release memory.
+    Mantid lists the hidden workspaces only with the user setting "Show
+    invisible workspaces", off by default: it is switched on for the listing.
     """
+    setting = "MantidOptions.InvisibleWorkspaces"
+    user_choice = config[setting]
+    config[setting] = "1"
+    try:
+        return list(mtd.getObjectNames())
+    finally:
+        config[setting] = user_choice
+
+
+def release_unused_memory() -> bool:
+    """Give the memory of deleted workspaces back to the system.
+
+    Deleting a workspace is not enough, for three reasons:
+
+    * in Mantid Workbench, each "workspace added/deleted" message waiting for
+      the window (GUI) holds the workspace, so a busy or slow window keeps
+      deleted workspaces alive: this function waits for the window first;
+    * Mantid keeps its last finished algorithms, with their output workspaces
+      (``Load`` in particular): they are removed from its list;
+    * the memory allocator keeps the freed memory for later use. It is asked to
+      return it: oneTBB (Workbench of Mantid 6.16 on Linux), jemalloc (Workbench
+      of older versions) or the standard C library (plain Python).
+
+    Returns ``True`` when the window answered and an allocator was asked to
+    release memory. On Linux, a warning is printed the first time this fails.
+    """
+    window_answered = _forget_deleted_workspaces(_workbench_link["timeout"])
+    _workbench_link["timeout"] = (
+        WORKBENCH_TIMEOUT if window_answered else WORKBENCH_STEP_TIMEOUT
+    )
+    if not window_answered:
+        _warn_memory_once(
+            "the Mantid Workbench window does not answer, and keeps the deleted "
+            "workspaces in memory until it does.",
+        )
+    released = _release_allocator_memory()
+    if not released and sys.platform.startswith("linux"):
+        _warn_memory_once(
+            "the memory allocator of this Python cannot be asked to return the "
+            "memory of deleted workspaces to the system.",
+        )
+    return window_answered and released
+
+
+# Longest wait for the Workbench window (s) once a sample is done. The wait is
+# shorter between two steps, and after the window did not answer, so that a slow
+# window does not delay the reduction.
+WORKBENCH_TIMEOUT = 30.0
+WORKBENCH_STEP_TIMEOUT = 2.0
+# Growth of the process memory (GB) reported as not recovered.
+MEMORY_GROWTH_LIMIT = 2.0
+
+_memory_warning = {"shown": False}
+_workbench_link = {"notifier": None, "timeout": WORKBENCH_TIMEOUT}
+
+
+def _warn_memory_once(message: str) -> None:
+    """Print a warning the first time the memory is not recovered."""
+    if _memory_warning["shown"]:
+        return
+    _memory_warning["shown"] = True
+    print(
+        f"WARNING: {message}\n"
+        "         The results are not affected, but the memory in use can grow with the\n"
+        "         number of runs. If it becomes a problem, restart Mantid Workbench, or\n"
+        "         run the script with 'python script.py' in a terminal.\n"
+        "         This warning is shown only once."
+    )
+
+
+def _forget_deleted_workspaces(timeout: float = WORKBENCH_STEP_TIMEOUT) -> bool:
+    """Make Mantid and Workbench let go of the workspaces already deleted.
+
+    Returns ``False`` when the Workbench window does not answer in time.
+    """
+    _forget_finished_algorithms()
+    return _wait_for_workbench(timeout)
+
+
+def _forget_finished_algorithms() -> None:
+    """Empty Mantid's list of algorithms, which keep their output workspaces.
+
+    Nothing is done while any algorithm is running, for example one started
+    from the Workbench toolbox: Mantid may hold the only reference to it.
+    """
+    mantid_api = sys.modules.get("mantid.api")
+    if mantid_api is None:
+        return
+    manager = mantid_api.AlgorithmManager
+    names = mantid_api.AlgorithmFactory.getRegisteredAlgorithms(True)
+    if not any(manager.runningInstancesOf(name) for name in names):
+        manager.clear()
+
+
+def _wait_for_workbench(timeout: float) -> bool:
+    """Let the Workbench window process its messages, which hold workspaces.
+
+    Scripts run in a second thread of Workbench. A message is queued behind
+    those already waiting for the window; when it is answered, the window has
+    released the workspaces deleted before. Returns ``False`` when the window
+    does not answer in time, ``True`` at once outside Workbench.
+    """
+    if "workbench" not in sys.modules:
+        return True
+    try:
+        from qtpy.QtCore import QCoreApplication, QObject, Qt, Signal
+    except ImportError:
+        return True
+    application = QCoreApplication.instance()
+    if application is None:
+        return True
+    if threading.current_thread() is threading.main_thread():
+        QCoreApplication.sendPostedEvents()  # this thread is the window's
+        return True
+
+    if _workbench_link["notifier"] is None:
+
+        class Notifier(QObject):
+            request = Signal(object)
+
+            def __init__(self):
+                super().__init__()
+                self.moveToThread(application.thread())
+                self.request.connect(self.answer, Qt.QueuedConnection)
+
+            def answer(self, answered):
+                answered.set()
+
+        _workbench_link["notifier"] = Notifier()
+
+    answered = threading.Event()
+    _workbench_link["notifier"].request.emit(answered)
+    deadline = time.monotonic() + timeout
+    while not answered.wait(0.1):  # short waits: Workbench can still abort
+        if time.monotonic() > deadline:
+            return False
+    return True
+
+
+def _release_allocator_memory() -> bool:
+    """Ask the memory allocator of the process to return its unused memory."""
     try:
         process = ctypes.CDLL(None)
     except (OSError, TypeError):  # e.g. Windows
         return False
+    if hasattr(process, "__TBB_malloc_proxy"):
+        return _release_tbb_memory()
     mallctl = getattr(process, "mallctl", None)
     if mallctl is not None:
         # "arena.<MALLCTL_ARENAS_ALL>.purge" purges every jemalloc arena.
@@ -1496,3 +1638,89 @@ def release_unused_memory() -> bool:
         malloc_trim(0)
         return True
     return False
+
+
+def _release_tbb_memory() -> bool:
+    """Return the unused memory of the oneTBB allocator to the system.
+
+    oneTBB recycles a small block (up to 8 kB: one spectrum of rebinned data)
+    only from the thread that allocated it. Mantid fills its workspaces in
+    OpenMP threads, so each of them must clean its own blocks before the
+    emptied memory can be returned.
+    """
+    clean_all_buffers, clean_thread_buffers = 0, 1
+    try:
+        # RTLD_NOLOAD: only the libraries already used by Mantid are wanted.
+        command = ctypes.CDLL(
+            "libtbbmalloc.so.2", mode=os.RTLD_NOLOAD | os.RTLD_NOW
+        ).scalable_allocation_command
+    except (OSError, AttributeError):
+        return False
+    command.argtypes = [ctypes.c_int, ctypes.c_void_p]
+    command.restype = ctypes.c_int
+
+    complete = True
+    try:
+        parallel = ctypes.CDLL(
+            "libgomp.so.1", mode=os.RTLD_NOLOAD | os.RTLD_NOW
+        ).GOMP_parallel
+    except (OSError, AttributeError):
+        command(clean_thread_buffers, None)
+        complete = False
+    else:
+        task_type = ctypes.CFUNCTYPE(None, ctypes.c_void_p)
+        task = task_type(lambda _: command(clean_thread_buffers, None) and None)
+        parallel.argtypes = [task_type, ctypes.c_void_p, ctypes.c_uint, ctypes.c_uint]
+        parallel.restype = None
+        parallel(task, None, 0, 0)  # 0: the default number of threads
+    command(clean_all_buffers, None)
+    return complete
+
+
+def _process_memory_gb() -> Optional[float]:
+    """Memory of this process in the system monitor (RSS); ``None`` if unknown."""
+    try:
+        with open("/proc/self/status") as status:
+            for line in status:
+                if line.startswith("VmRSS"):
+                    return int(line.split()[1]) / 1024**2
+    except OSError:  # not Linux
+        pass
+    return None
+
+
+class _MemoryMonitor:
+    """Release the memory during a batch and check that it is recovered."""
+
+    def __init__(self):
+        self.start = _process_memory_gb()
+        self.first_sample: Optional[float] = None
+
+    def sample_done(self) -> None:
+        """Release the memory of a sample whose workspaces were deleted.
+
+        What remains is compared with the memory used by the first sample:
+        oneTBB keeps a part of it for the next samples, but never more.
+        """
+        used = _process_memory_gb()
+        release_unused_memory()
+        if self.first_sample is None:
+            self.first_sample = used
+        else:
+            self._check(self.first_sample, "more than the first sample used")
+
+    def batch_done(self) -> None:
+        """Release the memory of the references, at the end of the batch."""
+        release_unused_memory()
+        self._check(self.start, "more than before the reduction")
+
+    @staticmethod
+    def _check(reference: Optional[float], comparison: str) -> None:
+        memory = _process_memory_gb()
+        if memory is None or reference is None:
+            return
+        if memory - reference > MEMORY_GROWTH_LIMIT:
+            _warn_memory_once(
+                f"{memory:.1f} GB of memory are still in use after deleting the "
+                f"workspaces, {memory - reference:.1f} GB {comparison}."
+            )

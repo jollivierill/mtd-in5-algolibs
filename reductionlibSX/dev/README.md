@@ -4,7 +4,7 @@
 
 **IN5 single-crystal reduction with an automatic reduction mode during the measurement.**
 
-![Version](https://img.shields.io/badge/version-2026.12.08--dev-yellow)
+![Version](https://img.shields.io/badge/version-2026.12.16--dev-yellow)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
 ![Mantid](https://img.shields.io/badge/Mantid-6.13-1f6feb)
 ![Instrument](https://img.shields.io/badge/instrument-ILL%20IN5-orange)
@@ -23,7 +23,7 @@
 ## About
 
 This directory holds the development version of `reductionlibSX`. The stable version,
-`../reductionlibSX.py` (2026.12.07), is unchanged, and its [README](../README.md)
+`../reductionlibSX.py` (2026.12.16), is unchanged, and its [README](../README.md)
 documents the reduction itself: parameters, masks, energy grids, empty container.
 The [user manual](docs/user_manual.md) ([HTML](docs/user_manual.html)) covers both, in
 plain words, with recipes and a FAQ.
@@ -157,7 +157,7 @@ Reduce it as usual once it is complete.
 
 ## Changes from the stable version
 
-| | Stable 2026.12.07 | Development |
+| | Stable 2026.12.16 | Development |
 |---|---|---|
 | Reduction during the measurement | `CheckEvery` + an external `while True` loop, `len(sampleRuns)` runs per call | `automaticReduction=True`: no loop, all new runs, in the background |
 | Conditions of the new runs | not checked | wavelength, acquisition mode, temperature, field and pressure setpoints: stop on change |

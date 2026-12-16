@@ -1,7 +1,7 @@
 # `reductionlib` — User Manual
 
 *Data reduction for the IN5 time-of-flight spectrometer (ILL), running inside Mantid.*
-*Library version 2026.12.02.*
+*Library version 2026.12.16.*
 
 ---
 
@@ -690,10 +690,23 @@ time channels). A reduction with an empty container, cadmium and self-shielding
 keeps several of them at once (5 to 10), so 10–30 GB in use during a reduction
 is normal.
 
-Deleting a workspace frees its memory *inside* Mantid, but the memory manager
-of Mantid Workbench (jemalloc, on Linux) keeps the freed pages for later use. The system
-monitor then still shows them as used, although Mantid can reuse them.
-`FreeMemory=True` gives them back automatically. You can do it yourself
+Deleting a workspace is not enough to recover its memory:
+
+- the Workbench window holds the deleted workspaces until it has processed all its
+  messages, which takes time when it is busy or displayed on a remote desktop;
+- Mantid keeps its last finished algorithms, with their output workspaces;
+- some algorithms leave hidden workspaces (`__…`), which are not listed by default;
+- the memory manager (oneTBB in the Workbench of Mantid 6.16, jemalloc in older
+  versions) keeps the freed memory for later use. The system monitor then still shows
+  it as used, although Mantid can reuse it.
+
+`FreeMemory=True` takes care of all of them after each sample. Between two samples,
+oneTBB still keeps part of the memory for the next one; it is given back at the end of
+the batch. If the memory is not recovered, a warning is printed once; the results are
+not affected. Running the script in a terminal (`python script.py`) instead of
+Workbench uses the least memory.
+
+To check a machine, run `docs/mantid-bug-report/workbench_memory_check.py`. You can also release the memory yourself
 between two reduction sets, for example after deleting workspaces by hand:
 
 ```python

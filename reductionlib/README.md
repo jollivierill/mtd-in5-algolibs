@@ -4,7 +4,7 @@
 
 **One-call data reduction for the IN5 time-of-flight spectrometer at the ILL, built on Mantid.**
 
-![Version](https://img.shields.io/badge/version-2026.12.02-blue)
+![Version](https://img.shields.io/badge/version-2026.12.16-blue)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![Mantid](https://img.shields.io/badge/Mantid-6.16-1f6feb)
 ![Instrument](https://img.shields.io/badge/instrument-ILL%20IN5-orange)
@@ -58,7 +58,8 @@ can process a whole series of samples (for example a temperature scan) in one go
   duration, then shows a progress bar with the time left. In Workbench the bar is in its
   own window; elsewhere it is a text bar.
 - **Memory control**: `FreeMemory=True` deletes the workspaces of each sample once it is saved,
-  then the shared references, and gives the memory back to the system.
+  then the shared references, and gives the memory back to the system, in Workbench and in plain
+  Python. A warning is printed once if the memory is not recovered.
 
 - **Flexible output**: NeXus S(Q, ω) and S(2θ, ω), grouped 2θ spectra, and NXSPE files for MSlice or Horace.
 

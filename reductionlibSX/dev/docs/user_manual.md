@@ -1,7 +1,7 @@
 # `reductionlibSX` — User Manual
 
 *Single-crystal data reduction for the IN5 time-of-flight spectrometer (ILL), running inside Mantid.*
-*Development version 2026.12.08-dev.*
+*Development version 2026.12.16-dev.*
 
 ---
 
@@ -141,7 +141,7 @@ Run the script in Mantid Workbench, or with the `python` of your Mantid
 environment. Messages tell you what is happening, run after run:
 
 ```text
-IN5 single-crystal reduction version 2026.12.08-dev
+IN5 single-crystal reduction version 2026.12.16-dev
 ---------------------------------------------
 Energy binning: range [-1, 2.46] meV by steps of 0.0125 meV.
 Load the vanadium run(s) 307530-307532 ...
@@ -427,7 +427,7 @@ To keep several versions of the same scan, change the prefix:
 
 | Parameter | Default | Effect |
 |---|---|---|
-| `FreeMemory` | `True` | Delete each intermediate workspace as soon as it has been used, and the shared references (vanadium, ELP reference, masks) at the end. The memory is also handed back to the system. |
+| `FreeMemory` | `True` | Delete each intermediate workspace as soon as it has been used, and the shared references (vanadium, ELP reference, masks) at the end. The memory is also handed back to the system, and a warning is printed once if it is not recovered. |
 | `LogLevel` | `3` | Amount of Mantid's own messages: 3 = errors only, 4 = also warnings, 5 = also notices. |
 
 A full IN5 workspace takes roughly 1 GB. With `FreeMemory=True`, at most two are
@@ -967,4 +967,5 @@ That is expected: it runs on its own. Use `stopAutomaticReduction()`.
 **Mantid Workbench uses a lot of memory.**
 Keep `FreeMemory=True`. After a reduction with `FreeMemory=False`, delete the
 workspaces, then call `release_unused_memory()` to hand the memory back to
-the system.
+the system. During a reduction, Workbench (Mantid 6.16) keeps part of the freed
+memory for the next run: the memory in use is then steady, not growing.

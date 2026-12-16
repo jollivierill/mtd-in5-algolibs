@@ -106,7 +106,7 @@ hr { border: none; border-top: 1px solid #ddd; margin: 2em 0; }
 Manual</h1>
 <p><em>Single-crystal data reduction for the IN5 time-of-flight
 spectrometer (ILL), running inside Mantid.</em> <em>Development version
-2026.12.08-dev.</em></p>
+2026.12.16-dev.</em></p>
 <hr />
 <h2 id="contents">Contents</h2>
 <ol type="1">
@@ -282,7 +282,7 @@ go, to save memory (§7.8).</li>
 <p>Run the script in Mantid Workbench, or with the <code>python</code>
 of your Mantid environment. Messages tell you what is happening, run
 after run:</p>
-<pre class="text"><code>IN5 single-crystal reduction version 2026.12.08-dev
+<pre class="text"><code>IN5 single-crystal reduction version 2026.12.16-dev
 ---------------------------------------------
 Energy binning: range [-1, 2.46] meV by steps of 0.0125 meV.
 Load the vanadium run(s) 307530-307532 ...
@@ -804,7 +804,8 @@ example.</p>
 <td><code>True</code></td>
 <td>Delete each intermediate workspace as soon as it has been used, and
 the shared references (vanadium, ELP reference, masks) at the end. The
-memory is also handed back to the system.</td>
+memory is also handed back to the system, and a warning is printed once
+if it is not recovered.</td>
 </tr>
 <tr>
 <td><code>LogLevel</code></td>
@@ -1657,6 +1658,8 @@ reduction.</strong> That is expected: it runs on its own. Use
 <code>FreeMemory=True</code>. After a reduction with
 <code>FreeMemory=False</code>, delete the workspaces, then call
 <code>release_unused_memory()</code> to hand the memory back to the
-system.</p>
+system. During a reduction, Workbench (Mantid 6.16) keeps part of the
+freed memory for the next run: the memory in use is then steady, not
+growing.</p>
 </body>
 </html>
