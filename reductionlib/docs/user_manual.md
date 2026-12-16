@@ -706,8 +706,10 @@ the batch. If the memory is not recovered, a warning is printed once; the result
 not affected. Running the script in a terminal (`python script.py`) instead of
 Workbench uses the least memory.
 
-To check a machine, run `docs/mantid-bug-report/workbench_memory_check.py`. You can also release the memory yourself
-between two reduction sets, for example after deleting workspaces by hand:
+To check a machine, run `docs/mantid-bug-report/workbench_memory_check.py`.
+
+You can also release the memory yourself between two reduction sets, for example
+after deleting workspaces by hand:
 
 ```python
 from mantid.simpleapi import mtd
